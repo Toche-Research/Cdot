@@ -1,0 +1,6 @@
+grid twice as fine (1600 points): max |change| in E z 0.00077 points, s.d. ln z 0.00160, E g 0.00077 points
+top of the grid 0.5 higher in ln z: max |change| in E z 0.00002 points, s.d. ln z 0.00000, E g 0.00002 points
+penalty at the top: g = -300% instead of -100%: max |change| in E z 0.00000 points, s.d. ln z 0.00000, E g 0.00000 points
+Monte Carlo, seeds 2 and 3 against seed 1: max |change| in s.d. ratio 0.0090, in lag slope 0.0034
+annual observations per simulation: 3799
+reference line in Figure 7 (right): log benchmark r - beta - sigma^2/2 = 0.875%
