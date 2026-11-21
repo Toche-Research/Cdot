@@ -1,0 +1,232 @@
+Comparison of growth utility (G), internal habit (H) and ratchet (R); linear technology, r = 5%, beta = 3%.
+Balanced path: c/k = 3%, growth 2%, saving rate 1 - c/(rk) = 40%. Loss of a fraction of capital at date 0.
+impact: change of consumption at date 0, per cent. half: years until c/k - beta is half its value just after
+the loss. s0: saving rate just after the loss, per cent. over: largest excess of the saving rate over 40%,
+points (zero means that the saving rate never exceeds its balanced-path value). chi: normalised value loss, per cent,
+-ln(1 - chi) = [V(before) - V(after)]/(k V_k), k V_k the model's own marginal value of log wealth; for log utility chi
+is the fraction lost. chi is not a consumption equivalent. CE: consumption equivalent, per cent: the proportional cut of
+the balanced consumption path, inherited state fixed, with the same loss of value; n/d: not defined (the cut would be a
+downward jump of consumption). n/f: no feasible plan.
+
+Lambda = 0.2: stable eigenvalue -0.06390, asymptotic half-life 10.85 years
+  model                               loss   impact    half      s0      over     chi  chi-loss      CE
+  log utility, consumption jumps        10   -10.00    0.00   40.00  0.00e+00   10.00      0.00   10.00
+  log utility, consumption jumps        25   -25.00    0.00   40.00  0.00e+00   25.00      0.00   25.00
+  log utility, consumption jumps        50   -50.00    0.00   40.00  0.00e+00   50.00      0.00   50.00
+  G, CARA                               10     0.00   10.38   33.33 -5.89e-11   10.24      0.24     n/d
+  G, CARA                               25     0.00    9.61   20.00 -1.40e-10   26.58      1.58     n/d
+  G, CARA                               50     0.00    8.09  -20.00 -3.10e-10   56.63      6.63     n/d
+  H, gamma = 1, rho = 0.1800            10    -4.30   10.76   36.20 -3.01e-11   10.14      0.14    9.91
+  H, gamma = 1, rho = 0.1800            25   -11.72   10.67   29.38 -9.30e-11   25.90      0.90   24.49
+  H, gamma = 1, rho = 0.1800            50   -27.92   10.71   13.50 -2.06e-10   53.59      3.59   48.34
+  H, gamma = 0.75, rho = 0.0861         10    -7.09   11.15   38.06 -1.91e-11   10.07      0.07    9.99
+  H, gamma = 0.75, rho = 0.0861         25   -18.51   11.73   34.81 -4.84e-11   25.46      0.46   24.92
+  H, gamma = 0.75, rho = 0.0861         50   -40.22   13.41   28.27 -1.26e-10   51.84      1.84   49.72
+  H, gamma = 0.5, rho = 0.0636          10    -8.39   11.33   38.93 -9.71e-12   10.04      0.04   10.00
+  H, gamma = 0.5, rho = 0.0636          25   -21.49   12.26   37.19 -2.80e-11   25.26      0.26   24.98
+  H, gamma = 0.5, rho = 0.0636          50   -44.93   14.79   33.92 -7.66e-11   51.02      1.02   49.93
+  H, gamma = 0.25, rho = 0.0517         10    -9.30   11.46   39.53 -4.24e-12   10.02      0.02   10.00
+  H, gamma = 0.25, rho = 0.0517         25   -23.49   12.64   38.79 -1.36e-11   25.11      0.11   25.00
+  H, gamma = 0.25, rho = 0.0517         50   -47.88   15.78   37.46 -3.43e-11   50.45      0.45   49.99
+  R, delta = 0.0015                     10     0.00    2.70   33.33  1.11e-14   10.03      0.03     n/d
+  R, delta = 0.0015                     25     0.00    9.61   20.00  1.11e-14   25.60      0.60     n/d
+  R, delta = 0.0015                     50   no feasible plan: c/k after the loss, 6.00%, is not below r + delta = 5.15%
+  ratchet: the constraint binds for 17.75 years after a 25% loss; largest feasible loss 1 - beta/(r + delta) = 41.7%
+  ratchet: as the loss approaches that bound, chi tends to 1 - exp(-(r - beta + delta)/beta) = 51.1%
+
+Lambda = 1: stable eigenvalue -0.15885, asymptotic half-life 4.36 years
+  model                               loss   impact    half      s0      over     chi  chi-loss      CE
+  log utility, consumption jumps        10   -10.00    0.00   40.00  0.00e+00   10.00      0.00   10.00
+  log utility, consumption jumps        25   -25.00    0.00   40.00  0.00e+00   25.00      0.00   25.00
+  log utility, consumption jumps        50   -50.00    0.00   40.00  0.00e+00   50.00      0.00   50.00
+  G, CARA                               10     0.00    4.16   33.33  3.59e-12   10.10      0.10     n/d
+  G, CARA                               25     0.00    3.82   20.00  3.32e-12   25.62      0.62     n/d
+  G, CARA                               50     0.00    3.15  -20.00  4.33e-12   52.54      2.54     n/d
+  H, gamma = 1, rho = 0.9800            10    -1.95    4.22   34.64  3.87e-12   10.08      0.08    9.84
+  H, gamma = 1, rho = 0.9800            25    -5.44    3.99   24.35  3.83e-12   25.50      0.50   24.05
+  H, gamma = 1, rho = 0.9800            50   -13.70    3.55   -3.56  2.83e-12   52.02      2.02   46.75
+  H, gamma = 0.75, rho = 0.2716         10    -6.06    4.42   37.38  1.93e-12   10.04      0.04    9.99
+  H, gamma = 0.75, rho = 0.2716         25   -15.97    4.52   32.78  2.15e-12   25.25      0.25   24.92
+  H, gamma = 0.75, rho = 0.2716         50   -35.42    4.84   22.50  2.41e-12   51.00      1.00   49.71
+  H, gamma = 0.5, rho = 0.1968          10    -7.79    4.50   38.53  1.40e-12   10.02      0.02   10.00
+  H, gamma = 0.5, rho = 0.1968          25   -20.06    4.77   36.04  1.08e-12   25.14      0.14   24.98
+  H, gamma = 0.5, rho = 0.1968          50   -42.42    5.46   30.91  9.66e-13   50.57      0.57   49.93
+  H, gamma = 0.25, rho = 0.1610         10    -9.02    4.57   39.35  5.22e-13   10.01      0.01   10.00
+  H, gamma = 0.25, rho = 0.1610         25   -22.85    4.94   38.28  5.00e-13   25.06      0.06   25.00
+  H, gamma = 0.25, rho = 0.1610         50   -46.82    5.92   36.18  7.99e-13   50.25      0.25   49.99
+  R, delta = 0.0224                     10     0.00    1.28   33.33  1.11e-14   10.01      0.01     n/d
+  R, delta = 0.0224                     25     0.00    3.82   20.00  1.11e-14   25.26      0.26     n/d
+  R, delta = 0.0224                     50     0.00   14.89  -20.00  1.11e-14   53.98      3.98     n/d
+  ratchet: the constraint binds for 7.68 years after a 25% loss; largest feasible loss 1 - beta/(r + delta) = 58.6%
+  ratchet: as the loss approaches that bound, chi tends to 1 - exp(-(r - beta + delta)/beta) = 75.7%
+
+Lambda = 17: stable eigenvalue -0.69930, asymptotic half-life 0.99 years
+  model                               loss   impact    half      s0      over     chi  chi-loss      CE
+  log utility, consumption jumps        10   -10.00    0.00   40.00  0.00e+00   10.00      0.00   10.00
+  log utility, consumption jumps        25   -25.00    0.00   40.00  0.00e+00   25.00      0.00   25.00
+  log utility, consumption jumps        50   -50.00    0.00   40.00  0.00e+00   50.00      0.00   50.00
+  G, CARA                               10     0.00    0.94   33.33  2.23e-12   10.02      0.02     n/d
+  G, CARA                               25     0.00    0.86   20.00  1.70e-12   25.14      0.14     n/d
+  G, CARA                               50     0.00    0.70  -20.00  2.26e-12   50.56      0.56     n/d
+  H, gamma = 1, rho = 16.9800           10    -0.46    0.95   33.64  1.91e-12   10.02      0.02    9.76
+  H, gamma = 1, rho = 16.9800           25    -1.29    0.87   21.03  1.33e-12   25.13      0.13   23.67
+  H, gamma = 1, rho = 16.9800           50    -3.33    0.72  -16.01  1.93e-12   50.54      0.54   45.41
+  H, gamma = 0.75, rho = 1.3495         10    -5.39    0.99   36.93  1.71e-11   10.01      0.01   10.00
+  H, gamma = 0.75, rho = 1.3495         25   -14.26    1.00   31.41  6.22e-13   25.07      0.07   24.97
+  H, gamma = 0.75, rho = 1.3495         50   -31.94    1.03   18.32  1.13e-12   50.27      0.27   49.88
+  H, gamma = 0.5, rho = 0.9604          10    -7.36    1.02   38.24  6.66e-13   10.01      0.01   10.00
+  H, gamma = 0.5, rho = 0.9604          25   -19.00    1.06   35.20  5.66e-12   25.04      0.04   24.99
+  H, gamma = 0.5, rho = 0.9604          50   -40.47    1.17   28.57  1.11e-13   50.15      0.15   49.97
+  H, gamma = 0.25, rho = 0.7849         10    -8.81    1.03   39.21  2.00e-13   10.00      0.00   10.00
+  H, gamma = 0.25, rho = 0.7849         25   -22.35    1.10   37.88  1.89e-13   25.02      0.02   25.00
+  H, gamma = 0.25, rho = 0.7849         50   -45.96    1.29   35.15  2.66e-13   50.07      0.07   50.00
+  R, delta = 0.1423                     10     0.00    0.32   33.33  1.11e-14   10.00      0.00     n/d
+  R, delta = 0.1423                     25     0.00    0.86   20.00  1.11e-14   25.06      0.06     n/d
+  R, delta = 0.1423                     50     0.00    2.05  -20.00  1.11e-14   50.68      0.68     n/d
+  ratchet: the constraint binds for 1.83 years after a 25% loss; largest feasible loss 1 - beta/(r + delta) = 84.4%
+  ratchet: as the loss approaches that bound, chi tends to 1 - exp(-(r - beta + delta)/beta) = 99.6%
+
+Habit model with sigma above one: (gamma, sigma) and rho = 0.2 of Carroll, Overland and Weil (2000), r = 5%, beta = 3%.
+  Long-run growth (r - beta)/(gamma(1 - sigma) + sigma) = 0.67%, balanced saving rate 13.33%. Boundary-value solution
+  of the necessary conditions. half-life: ln 2/|stable eigenvalue|; half: years until the saving rate has closed half
+  of its gap. No welfare cost is computed: the long run differs from that of log utility.
+   gamma  sigma  loss  half-life   impact    half      s0      over  n doubled
+    0.25   3.67    10       4.26    -8.33    4.39   11.73 -3.02e-10    1.2e-16
+    0.25   3.67    25       4.26   -21.20    4.63    8.94 -8.91e-10    0.0e+00
+    0.25   3.67    50       4.26   -43.90    5.22    2.76 -2.57e-09    4.4e-16
+    0.50   5.00    10       6.03    -6.48    6.13    9.94 -3.90e-10    0.0e+00
+    0.50   5.00    25       6.03   -16.83    6.32    3.89 -1.13e-09    2.8e-16
+    0.50   5.00    50       6.03   -36.35    6.81  -10.32 -3.16e-09    1.3e-12
+    0.75   9.00    10      11.16    -4.39   11.20    7.93 -4.60e-10    1.2e-16
+    0.75   9.00    25      11.16   -11.71   11.30   -2.02 -1.32e-09    5.1e-16
+    0.75   9.00    50      11.16   -26.83   11.68  -26.82 -3.59e-09    2.6e-13
+
+The experiment of Carroll, Overland and Weil (2000, p. 350): destruction of 10% of capital, balanced growth of 2%,
+  that is r - beta = 6% at their three pairs, rho = 0.2. They report that saving returns halfway after 11.6, 6.8 and
+  5.2 years (gamma = 0.75, 0.5, 0.25). Their discount and depreciation rates are not stated with the figure, so beta is
+  varied here. half: years until c/k (hence the saving rate) has closed half of its gap. half-life: ln 2/|eigenvalue|.
+  beta = 0.01, r = 0.07: gamma = 0.75: half 10.51, half-life 10.46; gamma = 0.5: half 5.76, half-life 5.66; gamma = 0.25: half 4.13, half-life 4.00;
+  beta = 0.03, r = 0.09: gamma = 0.75: half 10.46, half-life 10.35; gamma = 0.5: half 5.76, half-life 5.63; gamma = 0.25: half 4.13, half-life 3.99;
+  beta = 0.09, r = 0.15: gamma = 0.75: half 10.37, half-life 10.14; gamma = 0.5: half 5.74, half-life 5.57; gamma = 0.25: half 4.14, half-life 3.97;
+  The published half-times are not reproduced: the computed ones are about one year shorter.
+
+Sensitivity 1. Habit model with gamma and rho set freely (not matched), loss 25%.
+   gamma    rho  half-life   impact  first-order      s0     chi
+    1.00   0.05      20.87   -17.40       -14.62   33.92   26.06
+    1.00   0.20      10.25   -11.24        -9.30   29.00   25.87
+    1.00   1.00       4.32    -5.39        -4.44   24.31   25.49
+    1.00   5.00       1.86    -2.40        -1.98   21.92   25.24
+    0.75   0.05      15.55   -19.83       -17.01   35.86   25.54
+    0.75   0.20       5.66   -16.55       -14.15   33.24   25.31
+    0.75   1.00       1.32   -14.44       -12.37   31.55   25.09
+    0.75   5.00       0.27   -13.86       -11.88   31.09   25.02
+    0.50   0.05      12.81   -21.81       -18.96   37.45   25.28
+    0.50   0.20       4.30   -20.04       -17.40   36.03   25.14
+    0.50   1.00       0.95   -18.99       -16.50   35.19   25.04
+    0.50   5.00       0.19   -18.72       -16.27   34.97   25.01
+    0.25   0.05      11.10   -23.51       -20.64   38.81   25.11
+    0.25   0.20       3.60   -22.75       -19.96   38.20   25.05
+    0.25   1.00       0.78   -22.32       -19.59   37.85   25.01
+    0.25   5.00       0.16   -22.21       -19.49   37.77   25.00
+  first-order: exp[(Lam*/eps) beta/(rho + r) * loss] - 1, the closed form to first order in the loss.
+
+Sensitivity 2. Ratchet with delta at half and twice the matched value (Lambda = 0.2), loss 25%.
+  delta = 0.0007: binds 18.63 years, half 10.16, s0 20.00, chi 25.63, largest feasible loss 40.9%
+  delta = 0.0015: binds 17.75 years, half 9.61, s0 20.00, chi 25.60, largest feasible loss 41.7%
+  delta = 0.0030: binds 16.22 years, half 8.67, s0 20.00, chi 25.55, largest feasible loss 43.4%
+
+Sensitivity 3. Normalised value loss minus the fraction lost, chi - loss in points, by size of loss (Lambda = 0.2 block).
+   loss       G   H g=1  H g=.5       R
+      5    0.06    0.03    0.01   0.00
+     10    0.24    0.14    0.04   0.03
+     20    1.00    0.57    0.16   0.27
+     25    1.58    0.90    0.26   0.60
+     30    2.30    1.30    0.37   1.22
+     40    4.19    2.31    0.66   5.34
+     50    6.63    3.59    1.02    n/f
+
+NUMERICAL CHECKS
+Check 1. Value of the optimal plan by three methods, at the ratio reached after a 25% and a 50% loss.
+  A: backward integration from the steady state with V as a third variable (used). B: quadrature of
+  V'(z) = -u'(G(z))/z on the manifold. C: g0 by bisection without the manifold, forward integration, quadrature.
+  Lambda = 0.2, G              loss 25%: V = -6.31178598, |A-B| = 3.3e-12, |A-C| = 2.8e-09, |G(z) - g0 by bisection| = 3.8e-13
+  Lambda = 0.2, G              loss 50%: V = -6.78825673, |A-B| = 5.6e-11, |A-C| = 7.2e-09, |G(z) - g0 by bisection| = 6.7e-12
+  Lambda = 0.2, H gamma=1      loss 25%: V = 2.20890328, |A-B| = 1.5e-12, |A-C| = 4.1e-09, |G(z) - g0 by bisection| = 3.6e-14
+  Lambda = 0.2, H gamma=1      loss 50%: V = 0.17411358, |A-B| = 9.1e-11, |A-C| = 1.4e-08, |G(z) - g0 by bisection| = 3.1e-12
+  Lambda = 0.2, H gamma=0.5    loss 25%: V = 14.09446898, |A-B| = 1.2e-11, |A-C| = 8.2e-07, |G(z) - g0 by bisection| = 2.5e-13
+  Lambda = 0.2, H gamma=0.5    loss 50%: V = 5.19050316, |A-B| = 5.1e-11, |A-C| = 1.0e-08, |G(z) - g0 by bisection| = 1.7e-12
+  Lambda = 1, G              loss 25%: V = -32.96337336, |A-B| = 6.6e-11, |A-C| = 2.9e-12, |G(z) - g0 by bisection| = 9.0e-12
+  Lambda = 1, G              loss 50%: V = -33.40391157, |A-B| = 2.2e-09, |A-C| = 2.7e-09, |G(z) - g0 by bisection| = 3.2e-10
+  Lambda = 1, H gamma=1      loss 25%: V = 0.38764712, |A-B| = 1.1e-11, |A-C| = 7.9e-10, |G(z) - g0 by bisection| = 1.7e-12
+  Lambda = 1, H gamma=1      loss 50%: V = -0.03962586, |A-B| = 1.6e-11, |A-C| = 2.4e-09, |G(z) - g0 by bisection| = 5.7e-13
+  Lambda = 1, H gamma=0.5    loss 25%: V = 8.92479345, |A-B| = 6.5e-10, |A-C| = 1.1e-07, |G(z) - g0 by bisection| = 1.6e-11
+  Lambda = 1, H gamma=0.5    loss 50%: V = 1.16751750, |A-B| = 1.1e-09, |A-C| = 1.9e-08, |G(z) - g0 by bisection| = 1.5e-11
+  Lambda = 17, G              loss 25%: V = -566.28957738, |A-B| = 1.5e-10, |A-C| = 1.5e-09, |G(z) - g0 by bisection| = 6.5e-11
+  Lambda = 17, G              loss 50%: V = -566.70403670, |A-B| = 1.0e-09, |A-C| = 2.1e-08, |G(z) - g0 by bisection| = 4.9e-10
+  Lambda = 17, H gamma=1      loss 25%: V = 0.02224267, |A-B| = 6.5e-12, |A-C| = 3.3e-11, |G(z) - g0 by bisection| = 5.0e-11
+  Lambda = 17, H gamma=1      loss 50%: V = -0.00209629, |A-B| = 4.1e-11, |A-C| = 6.0e-10, |G(z) - g0 by bisection| = 3.5e-10
+  Lambda = 17, H gamma=0.5    loss 25%: V = 6.85233159, |A-B| = 3.0e-10, |A-C| = 8.2e-09, |G(z) - g0 by bisection| = 6.5e-12
+  Lambda = 17, H gamma=0.5    loss 50%: V = -0.15034891, |A-B| = 7.1e-10, |A-C| = 1.4e-08, |G(z) - g0 by bisection| = 1.4e-12
+  largest differences: |A-B| 2.2e-09, |A-C| 8.2e-07, g0 4.9e-10
+
+Check 2. Refinement of the manifold: start offset 1e-7 -> 1e-8 and largest step 0.25 -> 0.05; change in chi (points)
+  and in the impact response (points), loss 25%.
+  Lambda = 0.2: G chi 2.8e-10; H gamma=1 chi 3.3e-11, impact 2.4e-11; H gamma=0.5 chi 4.9e-11, impact 2.0e-10
+  Lambda = 1: G chi 5.0e-09; H gamma=1 chi 8.5e-10, impact 1.7e-10; H gamma=0.5 chi 2.7e-09, impact 7.1e-09
+  Lambda = 17: G chi 3.7e-09; H gamma=1 chi 3.5e-09, impact 1.2e-10; H gamma=0.5 chi 3.8e-09, impact 6.1e-09
+
+Check 3. Habit model solved a second time in the original variables (k, h, c) from the maximum principle,
+  as a boundary-value problem, without the change of variables. Differences from the solution above, loss 25% and 50%:
+  impact response of ln c; largest gap in c/k over the common horizon; value loss V(before) - V(after) computed
+  from the boundary-value path as int e^{-beta t}[ln c - gamma ln h] dt against the manifold value.
+  Lambda = 0.2, gamma = 1, loss 25%: impact 2.2e-11 (n doubled: 2.1e-15), c/k 2.7e-10, value loss 1.303114, relative difference 3.4e-07; BVP converged: True
+  Lambda = 0.2, gamma = 1, loss 50%: impact 2.3e-11 (n doubled: 5.3e-14), c/k 6.0e-10, value loss 3.337904, relative difference 4.4e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.75, loss 25%: impact 3.4e-12 (n doubled: 6.7e-15), c/k 9.0e-11, value loss 4.068289, relative difference 2.2e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.75, loss 50%: impact 4.2e-12 (n doubled: 2.3e-15), c/k 1.0e-10, value loss 10.115021, relative difference 2.0e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.5, loss 25%: impact 7.7e-13 (n doubled: 4.1e-15), c/k 4.0e-11, value loss 6.133715, relative difference 1.9e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.5, loss 50%: impact 2.6e-12 (n doubled: 1.3e-14), c/k 4.1e-11, value loss 15.037681, relative difference 1.5e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.25, loss 25%: impact 3.6e-14 (n doubled: 1.9e-15), c/k 1.5e-11, value loss 7.940985, relative difference 1.8e-07; BVP converged: True
+  Lambda = 0.2, gamma = 0.25, loss 50%: impact 3.3e-12 (n doubled: 4.9e-15), c/k 1.5e-11, value loss 19.279044, relative difference 1.2e-07; BVP converged: True
+  Lambda = 1, gamma = 1, loss 25%: impact 3.3e-12 (n doubled: 5.1e-15), c/k 3.2e-09, value loss 0.285776, relative difference 3.0e-07; BVP converged: True
+  Lambda = 1, gamma = 1, loss 50%: impact 4.1e-15 (n doubled: 4.9e-14), c/k 1.3e-08, value loss 0.713049, relative difference 3.6e-07; BVP converged: True
+  Lambda = 1, gamma = 0.75, loss 25%: impact 2.0e-12 (n doubled: 5.6e-15), c/k 9.3e-10, value loss 3.103897, relative difference 1.8e-07; BVP converged: True
+  Lambda = 1, gamma = 0.75, loss 50%: impact 3.9e-10 (n doubled: 2.4e-15), c/k 1.5e-09, value loss 7.609395, relative difference 1.4e-07; BVP converged: True
+  Lambda = 1, gamma = 0.5, loss 25%: impact 1.0e-11 (n doubled: 3.9e-15), c/k 4.1e-10, value loss 5.412885, relative difference 1.5e-07; BVP converged: True
+  Lambda = 1, gamma = 0.5, loss 50%: impact 7.0e-13 (n doubled: 1.1e-14), c/k 4.8e-10, value loss 13.170161, relative difference 1.0e-07; BVP converged: True
+  Lambda = 1, gamma = 0.25, loss 25%: impact 2.7e-11 (n doubled: 1.7e-15), c/k 1.5e-10, value loss 7.554957, relative difference 1.4e-07; BVP converged: True
+  Lambda = 1, gamma = 0.25, loss 50%: impact 7.8e-11 (n doubled: 4.1e-15), c/k 1.6e-10, value loss 18.282446, relative difference 7.9e-08; BVP converged: True
+  Lambda = 17, gamma = 1, loss 25%: impact 4.0e-13 (n doubled: 1.7e-15), c/k 9.3e-08, value loss 0.016996, relative difference 2.5e-07; BVP converged: True
+  Lambda = 17, gamma = 1, loss 50%: impact 1.1e-11 (n doubled: 1.7e-14), c/k 4.9e-07, value loss 0.041335, relative difference 3.1e-07; BVP converged: True
+  Lambda = 17, gamma = 0.75, loss 25%: impact 1.2e-11 (n doubled: 2.3e-12), c/k 2.5e-08, value loss 2.559308, relative difference 1.7e-07; BVP converged: True
+  Lambda = 17, gamma = 0.75, loss 50%: impact 2.5e-11 (n doubled: 3.3e-15), c/k 5.2e-08, value loss 6.195052, relative difference 1.4e-07; BVP converged: True
+  Lambda = 17, gamma = 0.5, loss 25%: impact 9.9e-12 (n doubled: 3.4e-15), c/k 1.1e-08, value loss 4.945809, relative difference 1.5e-07; BVP converged: True
+  Lambda = 17, gamma = 0.5, loss 50%: impact 1.4e-11 (n doubled: 1.0e-14), c/k 1.5e-08, value loss 11.948489, relative difference 1.0e-07; BVP converged: True
+  Lambda = 17, gamma = 0.25, loss 25%: impact 6.0e-12 (n doubled: 1.6e-15), c/k 4.0e-09, value loss 7.284053, relative difference 1.4e-07; BVP converged: True
+  Lambda = 17, gamma = 0.25, loss 50%: impact 6.8e-12 (n doubled: 3.7e-15), c/k 4.6e-09, value loss 17.571661, relative difference 8.1e-08; BVP converged: True
+  largest differences: impact 3.9e-10, c/k 4.9e-07, value loss (relative) 4.4e-07
+
+Check 4. Ratchet: closed-form value loss against the trapezoid rule on the path (with the log tail), and the
+  budget identity int e^{-rt} c dt = k0 on the path, loss 25%.
+  delta = 0.0015: value loss closed form 9.85706779, quadrature 9.85706779; present value of consumption / k0 = 1.00000000
+  delta = 0.0224: value loss closed form 9.70450397, quadrature 9.70450397; present value of consumption / k0 = 1.00000000
+  delta = 0.1423: value loss closed form 9.61658832, quadrature 9.61658830; present value of consumption / k0 = 1.00000000
+
+Check 5. The consumption equivalent CE of the habit model on a finer quadrature (horizon 8000 years, 800001 points
+  against 4000 and 400001). CE is below the loss by construction, since the cut path is feasible after the loss. Loss 25%.
+  Lambda = 0.2, gamma = 1: CE 24.4903%, finer quadrature 24.4903%, against chi = 25.90%
+  Lambda = 0.2, gamma = 0.5: CE 24.9791%, finer quadrature 24.9791%, against chi = 25.26%
+  Lambda = 1, gamma = 1: CE 24.0545%, finer quadrature 24.0545%, against chi = 25.50%
+  Lambda = 1, gamma = 0.5: CE 24.9806%, finer quadrature 24.9806%, against chi = 25.14%
+
+Check 6. Appendix C of the paper (out/levy.txt): ratio of the growth-utility loss to psi0 ln(z1/z0), Lambda = 0.2,
+  loss 25%: 1.0739 here against 1.074 in out/levy.txt
+  loss 50%: 1.2054 here against 1.205 in out/levy.txt
+
+Check 7. The ratchet as a limit of growth utility: HARA utility u'(g) = (g - a)^(-1/sigma) with floor a = -delta and
+  sigma rising. Loss 25%, delta matched in the Lambda = 1 block. Columns: sigma, chi (per cent), growth rate on impact (per cent).
+  sigma =     5: chi 26.702, g0 -0.3770, largest gap in c/k from the ratchet path 6.4e-03
+  sigma =    20: chi 25.813, g0 -1.4418, largest gap in c/k from the ratchet path 4.2e-03
+  sigma =   100: chi 25.421, g0 -2.2125, largest gap in c/k from the ratchet path 2.0e-03
+  sigma =   400: chi 25.306, g0 -2.2444, largest gap in c/k from the ratchet path 9.9e-04
+  sigma =  1600: chi 25.279, g0 -2.2449, largest gap in c/k from the ratchet path 4.9e-04
+  ratchet     : chi 25.259, g0 -2.2444

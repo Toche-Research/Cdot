@@ -1,0 +1,119 @@
+Richardson extrapolation over grids of 800, 1600, 3200 points. For each entry, in printed units: the values on the three
+grids, the limit (printed in the table), the first-order extrapolation from the two finer grids, the
+difference between the two, and the distance from the limit to the nearest rounding boundary.
+sigma = 10%, Lambda = 0.2: HJB sweeps and final change n=800: 31, 6.7e-11, n=1600: 15, 3.1e-10, n=3200: 14, 3.9e-10
+  E z (points)  2.88995 2.89033 2.89054 | limit 2.89075 | two finer grids 2.89074 | difference 9.9e-06 | to rounding boundary 0.00425
+  s.d. ln z     0.28300 0.28140 0.28059 | limit 0.27979 | two finer grids 0.27979 | difference 2.5e-06 | to rounding boundary 0.00479
+  E g (points)  1.61005 1.60967 1.60946 | limit 1.60925 | two finer grids 1.60926 | difference 9.9e-06 | to rounding boundary 0.00425
+  s.d. ratio    0.25241 0.25262 0.25273 | limit 0.25285 | two finer grids 0.25285 | difference 1.9e-06 | to rounding boundary 0.00215
+  lag slope     0.10287 0.10310 0.10321 | limit 0.10333 | two finer grids 0.10333 | difference 1.5e-06 | to rounding boundary 0.00167
+sigma = 10%, Lambda = 1: HJB sweeps and final change n=800: 30, 7.3e-11, n=1600: 12, 3.1e-09, n=3200: 12, 1.6e-09
+  E z (points)  2.98196 2.98206 2.98212 | limit 2.98220 | two finer grids 2.98219 | difference 1.1e-05 | to rounding boundary 0.00280
+  s.d. ln z     0.18053 0.17911 0.17839 | limit 0.17767 | two finer grids 0.17768 | difference 3.1e-06 | to rounding boundary 0.00267
+  E g (points)  1.51804 1.51794 1.51788 | limit 1.51780 | two finer grids 1.51781 | difference 1.1e-05 | to rounding boundary 0.00280
+  s.d. ratio    0.31973 0.32034 0.32066 | limit 0.32097 | two finer grids 0.32097 | difference 4.5e-06 | to rounding boundary 0.00403
+  lag slope     0.16960 0.17024 0.17056 | limit 0.17088 | two finer grids 0.17088 | difference 3.5e-06 | to rounding boundary 0.00412
+sigma = 10%, Lambda = 5: HJB sweeps and final change n=800: 31, 5.7e-11, n=1600: 10, 1.3e-08, n=3200: 9, 1.6e-08
+  E z (points)  2.99668 2.99673 2.99674 | limit 2.99675 | two finer grids 2.99676 | difference 7.3e-06 | to rounding boundary 0.00175
+  s.d. ln z     0.11862 0.11728 0.11661 | limit 0.11593 | two finer grids 0.11593 | difference 4.1e-06 | to rounding boundary 0.00093
+  E g (points)  1.50332 1.50327 1.50326 | limit 1.50325 | two finer grids 1.50324 | difference 7.3e-06 | to rounding boundary 0.00175
+  s.d. ratio    0.43036 0.43165 0.43231 | limit 0.43298 | two finer grids 0.43297 | difference 1.1e-05 | to rounding boundary 0.00202
+  lag slope     0.28122 0.28248 0.28312 | limit 0.28377 | two finer grids 0.28376 | difference 6.1e-06 | to rounding boundary 0.00123
+sigma = 10%, Lambda = 17: HJB sweeps and final change n=800: 32, 4.9e-11, n=1600: 9, 2.3e-08, n=3200: 8, 2.9e-08
+  E z (points)  2.99906 2.99907 2.99907 | limit 2.99908 | two finer grids 2.99908 | difference 2.5e-06 | to rounding boundary 0.00408
+  s.d. ln z     0.08723 0.08592 0.08526 | limit 0.08459 | two finer grids 0.08460 | difference 5.4e-06 | to rounding boundary 0.00041
+  E g (points)  1.50094 1.50093 1.50093 | limit 1.50092 | two finer grids 1.50092 | difference 2.5e-06 | to rounding boundary 0.00408
+  s.d. ratio    0.54152 0.54355 0.54460 | limit 0.54566 | two finer grids 0.54564 | difference 1.9e-05 | to rounding boundary 0.00066
+  lag slope     0.37344 0.37478 0.37545 | limit 0.37613 | two finer grids 0.37613 | difference 2.2e-07 | to rounding boundary 0.00113
+sigma = 10%, Lambda = 54.1: HJB sweeps and final change n=800: 32, 7.2e-11, n=1600: 7, 1.1e-07, n=3200: 7, 5.5e-08
+  E z (points)  2.99972 2.99971 2.99971 | limit 2.99972 | two finer grids 2.99971 | difference 1.8e-06 | to rounding boundary 0.00472
+  s.d. ln z     0.06563 0.06435 0.06370 | limit 0.06304 | two finer grids 0.06304 | difference 7.0e-06 | to rounding boundary 0.00196
+  E g (points)  1.50028 1.50029 1.50029 | limit 1.50028 | two finer grids 1.50029 | difference 1.8e-06 | to rounding boundary 0.00472
+  s.d. ratio    0.65964 0.66244 0.66389 | limit 0.66535 | two finer grids 0.66533 | difference 2.6e-05 | to rounding boundary 0.00035
+  lag slope     0.41345 0.41343 0.41338 | limit 0.41331 | two finer grids 0.41333 | difference 2.4e-05 | to rounding boundary 0.00169
+sigma = 15%, Lambda = 0.2: HJB sweeps and final change n=800: 31, 9.3e-11, n=1600: 15, 5.1e-10, n=3200: 15, 2.6e-10
+  E z (points)  2.75527 2.75605 2.75645 | limit 2.75685 | two finer grids 2.75684 | difference 8.8e-06 | to rounding boundary 0.00185
+  s.d. ln z     0.42301 0.42144 0.42065 | limit 0.41986 | two finer grids 0.41986 | difference 1.7e-06 | to rounding boundary 0.00486
+  E g (points)  1.11973 1.11895 1.11855 | limit 1.11815 | two finer grids 1.11816 | difference 8.8e-06 | to rounding boundary 0.00315
+  s.d. ratio    0.24949 0.24963 0.24970 | limit 0.24977 | two finer grids 0.24977 | difference 9.9e-07 | to rounding boundary 0.00477
+  lag slope     0.10098 0.10113 0.10120 | limit 0.10128 | two finer grids 0.10128 | difference 7.3e-07 | to rounding boundary 0.00372
+sigma = 15%, Lambda = 1: HJB sweeps and final change n=800: 31, 4.2e-11, n=1600: 13, 1.9e-09, n=3200: 12, 2.4e-09
+  E z (points)  2.95958 2.95976 2.95985 | limit 2.95994 | two finer grids 2.95994 | difference 6.1e-07 | to rounding boundary 0.00494
+  s.d. ln z     0.26986 0.26843 0.26772 | limit 0.26700 | two finer grids 0.26700 | difference 2.0e-06 | to rounding boundary 0.00200
+  E g (points)  0.91542 0.91524 0.91515 | limit 0.91506 | two finer grids 0.91506 | difference 6.1e-07 | to rounding boundary 0.00006
+  s.d. ratio    0.31957 0.31998 0.32018 | limit 0.32039 | two finer grids 0.32039 | difference 1.9e-06 | to rounding boundary 0.00461
+  lag slope     0.16944 0.16986 0.17007 | limit 0.17028 | two finer grids 0.17028 | difference 1.5e-06 | to rounding boundary 0.00472
+sigma = 15%, Lambda = 5: HJB sweeps and final change n=800: 32, 2.8e-11, n=1600: 11, 7.7e-09, n=3200: 10, 9.7e-09
+  E z (points)  2.99260 2.99265 2.99268 | limit 2.99272 | two finer grids 2.99271 | difference 3.9e-06 | to rounding boundary 0.00228
+  s.d. ln z     0.17676 0.17541 0.17473 | limit 0.17405 | two finer grids 0.17405 | difference 2.8e-06 | to rounding boundary 0.00095
+  E g (points)  0.88240 0.88235 0.88232 | limit 0.88228 | two finer grids 0.88229 | difference 3.9e-06 | to rounding boundary 0.00272
+  s.d. ratio    0.43098 0.43185 0.43229 | limit 0.43273 | two finer grids 0.43273 | difference 4.8e-06 | to rounding boundary 0.00227
+  lag slope     0.28174 0.28259 0.28302 | limit 0.28345 | two finer grids 0.28345 | difference 2.8e-06 | to rounding boundary 0.00155
+sigma = 15%, Lambda = 17: HJB sweeps and final change n=800: 33, 3.8e-11, n=1600: 9, 3.5e-08, n=3200: 8, 4.4e-08
+  E z (points)  2.99788 2.99791 2.99792 | limit 2.99792 | two finer grids 2.99793 | difference 3.5e-06 | to rounding boundary 0.00292
+  s.d. ln z     0.12960 0.12828 0.12762 | limit 0.12695 | two finer grids 0.12695 | difference 3.6e-06 | to rounding boundary 0.00195
+  E g (points)  0.87712 0.87709 0.87708 | limit 0.87708 | two finer grids 0.87707 | difference 3.5e-06 | to rounding boundary 0.00208
+  s.d. ratio    0.54272 0.54410 0.54480 | limit 0.54551 | two finer grids 0.54550 | difference 8.5e-06 | to rounding boundary 0.00051
+  lag slope     0.37415 0.37505 0.37550 | limit 0.37595 | two finer grids 0.37595 | difference 2.6e-07 | to rounding boundary 0.00095
+sigma = 15%, Lambda = 54.1: HJB sweeps and final change n=800: 37, 8.7e-11, n=1600: 7, 1.6e-07, n=3200: 7, 8.0e-08
+  E z (points)  2.99935 2.99935 2.99936 | limit 2.99936 | two finer grids 2.99936 | difference 1.9e-06 | to rounding boundary 0.00436
+  s.d. ln z     0.09720 0.09590 0.09524 | limit 0.09458 | two finer grids 0.09459 | difference 4.7e-06 | to rounding boundary 0.00042
+  E g (points)  0.87565 0.87565 0.87564 | limit 0.87564 | two finer grids 0.87564 | difference 1.9e-06 | to rounding boundary 0.00064
+  s.d. ratio    0.66140 0.66331 0.66428 | limit 0.66526 | two finer grids 0.66525 | difference 1.3e-05 | to rounding boundary 0.00026
+  lag slope     0.41340 0.41336 0.41332 | limit 0.41327 | two finer grids 0.41328 | difference 1.1e-05 | to rounding boundary 0.00173
+E z (points): max over the cells of |limit - value on 800 points| 0.00158, of |limit - extrapolation from the two finer grids| 1.1e-05
+s.d. ln z: max over the cells of |limit - value on 800 points| 0.00321, of |limit - extrapolation from the two finer grids| 7.0e-06
+E g (points): max over the cells of |limit - value on 800 points| 0.00158, of |limit - extrapolation from the two finer grids| 1.1e-05
+s.d. ratio: max over the cells of |limit - value on 800 points| 0.00572, of |limit - extrapolation from the two finer grids| 2.6e-05
+lag slope: max over the cells of |limit - value on 800 points| 0.00269, of |limit - extrapolation from the two finer grids| 2.4e-05
+grid twice as fine (1600 points), against 800 points: max |change| in E z 0.00077 points, s.d. ln z 0.00160, E g 0.00077 points, s.d. ratio 0.00281, lag slope 0.00135
+top of the grid 0.5 higher in ln z, against 800 points: max |change| in E z 0.00002 points, s.d. ln z 0.00000, E g 0.00002 points, s.d. ratio 0.00000, lag slope 0.00000
+penalty at the top: g = -300% instead of -100%, against 800 points: max |change| in E z 0.00000 points, s.d. ln z 0.00000, E g 0.00000 points, s.d. ratio 0.00000, lag slope 0.00000
+Monte Carlo check on the grid of 3200 points: 2000 paths of 1000 years, first 200 dropped (1598000 annual observations), seeds (1, 2, 3); steps of a week and of half a week on the
+same Brownian paths, and their linear extrapolation to a zero step; generator: cdot.stochastic.annual_moments on the same grid.
+sigma = 10%, Lambda = 0.2: generator s.d. ratio 0.2527, lag slope 0.1032
+  seed 1: s.d. ratio week 0.2528, half week 0.2527, zero step 0.2527; lag slope week 0.1033, half week 0.1033, zero step 0.1032
+  seed 2: s.d. ratio week 0.2526, half week 0.2526, zero step 0.2525; lag slope week 0.1033, half week 0.1032, zero step 0.1031
+  seed 3: s.d. ratio week 0.2530, half week 0.2530, zero step 0.2529; lag slope week 0.1034, half week 0.1034, zero step 0.1033
+sigma = 10%, Lambda = 1: generator s.d. ratio 0.3207, lag slope 0.1706
+  seed 1: s.d. ratio week 0.3210, half week 0.3209, zero step 0.3207; lag slope week 0.1712, half week 0.1709, zero step 0.1706
+  seed 2: s.d. ratio week 0.3207, half week 0.3206, zero step 0.3204; lag slope week 0.1709, half week 0.1706, zero step 0.1704
+  seed 3: s.d. ratio week 0.3209, half week 0.3207, zero step 0.3206; lag slope week 0.1710, half week 0.1708, zero step 0.1705
+sigma = 10%, Lambda = 5: generator s.d. ratio 0.4323, lag slope 0.2831
+  seed 1: s.d. ratio week 0.4332, half week 0.4328, zero step 0.4324; lag slope week 0.2851, half week 0.2842, zero step 0.2833
+  seed 2: s.d. ratio week 0.4328, half week 0.4325, zero step 0.4321; lag slope week 0.2846, half week 0.2837, zero step 0.2828
+  seed 3: s.d. ratio week 0.4330, half week 0.4326, zero step 0.4322; lag slope week 0.2848, half week 0.2839, zero step 0.2830
+sigma = 10%, Lambda = 17: generator s.d. ratio 0.5446, lag slope 0.3755
+  seed 1: s.d. ratio week 0.5463, half week 0.5455, zero step 0.5447; lag slope week 0.3794, half week 0.3776, zero step 0.3758
+  seed 2: s.d. ratio week 0.5460, half week 0.5452, zero step 0.5444; lag slope week 0.3787, half week 0.3769, zero step 0.3751
+  seed 3: s.d. ratio week 0.5461, half week 0.5453, zero step 0.5445; lag slope week 0.3789, half week 0.3771, zero step 0.3753
+sigma = 10%, Lambda = 54.1: generator s.d. ratio 0.6639, lag slope 0.4134
+  seed 1: s.d. ratio week 0.6668, half week 0.6654, zero step 0.6640; lag slope week 0.4190, half week 0.4164, zero step 0.4139
+  seed 2: s.d. ratio week 0.6665, half week 0.6651, zero step 0.6637; lag slope week 0.4180, half week 0.4155, zero step 0.4130
+  seed 3: s.d. ratio week 0.6665, half week 0.6651, zero step 0.6637; lag slope week 0.4183, half week 0.4157, zero step 0.4132
+sigma = 15%, Lambda = 0.2: generator s.d. ratio 0.2497, lag slope 0.1012
+  seed 1: s.d. ratio week 0.2497, half week 0.2496, zero step 0.2495; lag slope week 0.1013, half week 0.1012, zero step 0.1011
+  seed 2: s.d. ratio week 0.2496, half week 0.2496, zero step 0.2495; lag slope week 0.1013, half week 0.1012, zero step 0.1011
+  seed 3: s.d. ratio week 0.2500, half week 0.2500, zero step 0.2499; lag slope week 0.1015, half week 0.1014, zero step 0.1013
+sigma = 15%, Lambda = 1: generator s.d. ratio 0.3202, lag slope 0.1701
+  seed 1: s.d. ratio week 0.3205, half week 0.3204, zero step 0.3202; lag slope week 0.1707, half week 0.1704, zero step 0.1701
+  seed 2: s.d. ratio week 0.3203, half week 0.3201, zero step 0.3199; lag slope week 0.1704, half week 0.1702, zero step 0.1699
+  seed 3: s.d. ratio week 0.3204, half week 0.3203, zero step 0.3201; lag slope week 0.1706, half week 0.1703, zero step 0.1700
+sigma = 15%, Lambda = 5: generator s.d. ratio 0.4323, lag slope 0.2830
+  seed 1: s.d. ratio week 0.4332, half week 0.4328, zero step 0.4324; lag slope week 0.2850, half week 0.2841, zero step 0.2832
+  seed 2: s.d. ratio week 0.4328, half week 0.4325, zero step 0.4321; lag slope week 0.2845, half week 0.2836, zero step 0.2828
+  seed 3: s.d. ratio week 0.4330, half week 0.4326, zero step 0.4322; lag slope week 0.2847, half week 0.2838, zero step 0.2829
+sigma = 15%, Lambda = 17: generator s.d. ratio 0.5448, lag slope 0.3755
+  seed 1: s.d. ratio week 0.5465, half week 0.5457, zero step 0.5449; lag slope week 0.3794, half week 0.3776, zero step 0.3758
+  seed 2: s.d. ratio week 0.5462, half week 0.5454, zero step 0.5446; lag slope week 0.3787, half week 0.3770, zero step 0.3752
+  seed 3: s.d. ratio week 0.5463, half week 0.5455, zero step 0.5447; lag slope week 0.3789, half week 0.3772, zero step 0.3754
+sigma = 15%, Lambda = 54.1: generator s.d. ratio 0.6643, lag slope 0.4133
+  seed 1: s.d. ratio week 0.6672, half week 0.6658, zero step 0.6644; lag slope week 0.4189, half week 0.4164, zero step 0.4138
+  seed 2: s.d. ratio week 0.6669, half week 0.6655, zero step 0.6641; lag slope week 0.4180, half week 0.4154, zero step 0.4129
+  seed 3: s.d. ratio week 0.6669, half week 0.6655, zero step 0.6641; lag slope week 0.4182, half week 0.4157, zero step 0.4131
+Monte Carlo, zero step against generator: max |difference| in s.d. ratio 0.0003, in lag slope 0.0005
+Monte Carlo, weekly step against generator: max |difference| in s.d. ratio 0.0029, in lag slope 0.0056
+Monte Carlo, zero step, range over the seeds: max in s.d. ratio 0.0004, in lag slope 0.0009
+Lambda/(sigma^2/2): 40, 200, 1000, 3400, 10816, 18, 89, 444, 1511, 4807
+beta - E z, points: 0.1093, 0.0178, 0.0033, 0.0009, 0.0003, 0.2431, 0.0401, 0.0073, 0.0021, 0.0006
+reference line in Figure 7 (right): log benchmark r - beta - sigma^2/2 = 0.875%

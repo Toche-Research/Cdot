@@ -1,0 +1,188 @@
+Internal habit with neoclassical technology: y(k) = k^(1/3) - 0.05 k, beta = 0.03
+steady state: k* = 8.505173, c* = h* = 1.615983, gross saving rate 20.83%; golden-rule capital 17.2133 (y' < 0 beyond it)
+
+============================== PART A: checks of the theory ==============================
+A1. Concavity of the right-hand side Phi(K, x) = y(K - e^x/rho) - e^x. Hessian at random points; reported: the
+    largest eigenvalue divided by the largest absolute entry (non-positive, up to rounding, means concave).
+    rho = 0.2    y as it is            : largest ratio -1.025e-09; points with a positive eigenvalue: 0 of 400000
+    rho = 0.05   y as it is            : largest ratio -1.569e-11; points with a positive eigenvalue: 0 of 400000
+    rho = 0.02   y as it is            : largest ratio +1.603e+00; points with a positive eigenvalue: 89642 of 400000; all of them have y'(k) < -rho: True; smallest such k: 37.04
+    rho = 0.02   monotone envelope of y: largest ratio +0.000e+00; points with a positive eigenvalue: 0 of 400000
+    rho = 0.001  monotone envelope of y: largest ratio +0.000e+00; points with a positive eigenvalue: 0 of 400000
+    counterexample to concavity without the condition y' >= -rho: rho = 0.02, k = 60.0, h = 1.0: y'(k) = -0.02825,
+    determinant of the Hessian = y''(k) * (-h) * (1 + y'(k)/rho) = -9.969e-05 (negative: a saddle).
+    y'(k) = -rho at k = 37.04 for rho = 0.02; for rho >= delta = 0.05 the condition holds at every k (y' > -delta).
+
+A2. Mixtures of feasible paths on [0, 80] (loss of 20%), evaluated by the same scheme (4,001 nodes). Two feasible
+    paths of the habit are mixed in three ways: in h, in x = ln h, and in X = h^(1-gamma) (ln h if gamma = 1).
+    Reported: mixtures that are infeasible (k <= 0 or c <= 0), and mixtures whose value is below the mixture of
+    the two values by more than 1e-9 in relative terms (violations of concavity).
+    gamma = 0.5, sigma = 5.0, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -2.4e-16
+    gamma = 1.0, sigma = 2.0, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -1.2e-16
+    gamma = 0.5, sigma = 1.0, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -2.4e-16
+    gamma = 0.5, sigma = 0.5, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 283 violations of 400 (worst -1.3e-03); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -2.4e-16
+    gamma = 0.25, sigma = 0.5, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 350 violations of 400 (worst -4.5e-03); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -1.2e-16
+    gamma = 1.0, sigma = 0.5, rho = 0.2: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -1.2e-16
+    gamma = 1.2, sigma = 0.5, rho = 0.1: 60 feasible paths; mixing in h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in ln h: 0 infeasible, 0 violations of 400 (worst +0.0e+00); mixing in X: 0 infeasible, 0 violations of 400 (worst +0.0e+00); smallest (K of the mixture - mixture of K)/K when mixing in X: -7.7e-16
+    Reading: mixing in X never gives an infeasible path or a violation, for sigma below, at and above one.
+
+A3. Steady state and roots. lam* = U_c + rho U_h/(beta + rho) = U_c (1 - gamma rho/(beta + rho)): positive iff
+    gamma < 1 + beta/rho. Roots of the linearized system on a grid: gamma in 12 values of [0, 1.1], sigma in
+    {0.3, 0.5, 1, 2, 5, 9, 20}, rho in 16 values of [0.001, 100] (log-spaced), cases with lam* > 0.
+    1288 cases: 1288 have exactly two roots with negative real part; 225 have complex roots;
+    largest departure of the roots from symmetry about beta/2: 5.5e-08 (finite-difference Jacobian).
+    Ryder and Heal (1973, Section 6) show that the roots are symmetric about beta/2 and that the steady state can be
+    unstable under strong discounting; no such case occurs on this grid at beta = 3%.
+
+============================== PART B: numbers ==============================
+Loss of 20% of capital at the steady state unless stated. "half-life": ln 2 / |real part| of the slower stable root.
+Saving: gross saving rate 1 - c/k^(1/3), per cent; steady state 20.83%.
+
+B1. The paper's model (growth utility, CARA utility) and the log Ramsey model, from cdot.ge:
+    growth utility, Lambda = 0.2                 half-life  11.64  c on impact   +0.00%  saving on impact  14.72%  lowest  14.72% (year   0.0)  peak  22.27% (year  25.5)  dip yes  overshoot yes  capital overshoot 0.517%
+    growth utility, Lambda = 17                  half-life   7.89  c on impact   +0.00%  saving on impact  14.72%  lowest  14.72% (year   0.0)  peak  24.21% (year   4.5)  dip yes  overshoot yes  capital overshoot 0.000%
+    log Ramsey                                   half-life   7.99  c on impact  -12.72%  saving on impact  25.57%  lowest  20.83% (year 300.0)  peak  25.57% (year   0.0)  dip no   overshoot yes  capital overshoot 0.000%
+
+B2. Rule A (tolerance). Logarithmic habit ln c - gamma ln h: the model is the growth-utility model in the habit
+    with utility W(g) = ln(1 + g/rho) + (1 - gamma) g/beta, whose tolerance at g = 0 is rho + (1 - gamma) rho^2/beta.
+    rho is set so that this tolerance equals Lambda (for gamma = 1, rho = Lambda).
+    Lambda = 0.2: habit gamma = 1, sigma = 1, rho = 0.2000 half-life  11.22  c on impact   -5.42%  saving on impact  19.34%  lowest  19.34% (year   0.0)  peak  22.05% (year  19.0)  dip yes  overshoot yes  capital overshoot 0.302%
+    Lambda = 0.2: habit gamma = 0.75, sigma = 1, rho = 0.1061 half-life  10.43  c on impact   -8.89%  saving on impact  22.30%  lowest  20.83% (year  92.4)  peak  22.38% (year   4.5)  dip no   overshoot yes  capital overshoot 0.108%
+    Lambda = 0.2: habit gamma = 0.5, sigma = 1, rho = 0.0836 half-life   9.92  c on impact  -10.57%  saving on impact  23.74%  lowest  20.83% (year  99.5)  peak  23.74% (year   0.0)  dip no   overshoot yes  capital overshoot 0.038%
+    Lambda = 0.2: habit gamma = 0.25, sigma = 1, rho = 0.0717 half-life   9.53  c on impact  -11.77%  saving on impact  24.76%  lowest  20.83% (year 113.9)  peak  24.76% (year   0.0)  dip no   overshoot yes  capital overshoot 0.007%
+    Lambda = 17: habit gamma = 1, sigma = 1, rho = 17.0000 half-life   7.89  c on impact   -0.60%  saving on impact  15.23%  lowest  15.23% (year   0.0)  peak  24.20% (year   4.4)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 0.75, sigma = 1, rho = 1.3695 half-life   7.92  c on impact   -6.95%  saving on impact  20.65%  lowest  20.65% (year   0.0)  peak  24.19% (year   3.5)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 0.5, sigma = 1, rho = 0.9804 half-life   7.94  c on impact   -9.43%  saving on impact  22.77%  lowest  20.83% (year 300.0)  peak  24.30% (year   2.6)  dip no   overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 0.25, sigma = 1, rho = 0.8049 half-life   7.97  c on impact  -11.25%  saving on impact  24.31%  lowest  20.83% (year 300.0)  peak  24.58% (year   1.3)  dip no   overshoot yes  capital overshoot 0.000%
+
+B3. Rule B (half-life). rho is set so that the slower stable root has the half-life of the growth-utility model.
+    The half-life is not monotone in rho; every solution found on [0.001, 1000] is listed.
+    Lambda = 0.2: habit gamma = 1, sigma = 1, rho = 0.1787 half-life  11.64  c on impact   -5.68%  saving on impact  19.56%  lowest  19.56% (year   0.0)  peak  21.99% (year  19.3)  dip yes  overshoot yes  capital overshoot 0.324%
+    Lambda = 0.2: habit gamma = 0.5, sigma = 1, rho = 0.0552 half-life  11.64  c on impact  -10.90%  saving on impact  24.02%  lowest  20.83% (year 112.9)  peak  24.02% (year   0.0)  dip no   overshoot yes  capital overshoot 0.057%
+    Lambda = 0.2: habit gamma = 1, sigma = 5, rho = 0.9956 half-life  11.64  c on impact   -1.26%  saving on impact  15.80%  lowest  15.80% (year   0.0)  peak  22.21% (year  24.6)  dip yes  overshoot yes  capital overshoot 0.490%
+    Lambda = 0.2: habit gamma = 0.5, sigma = 5, rho = 0.1466 half-life  11.64  c on impact   -5.40%  saving on impact  19.33%  lowest  19.33% (year   0.0)  peak  21.18% (year  28.8)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 0.2: habit gamma = 0.5, sigma = 5, rho = 0.1669 half-life  11.64  c on impact   -5.34%  saving on impact  19.27%  lowest  19.27% (year   0.0)  peak  21.21% (year  26.3)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 1, sigma = 1, rho = 0.5244 half-life   7.89  c on impact   -3.51%  saving on impact  17.71%  lowest  17.71% (year   0.0)  peak  22.53% (year  15.0)  dip yes  overshoot yes  capital overshoot 0.065%
+    Lambda = 17: habit gamma = 1, sigma = 1, rho = 16.9706 half-life   7.89  c on impact   -0.60%  saving on impact  15.23%  lowest  15.23% (year   0.0)  peak  24.20% (year   4.4)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 0.5, sigma = 1, rho = 0.1324 half-life   7.89  c on impact  -10.24%  saving on impact  23.45%  lowest  20.83% (year  99.6)  peak  23.45% (year   0.0)  dip no   overshoot yes  capital overshoot 0.006%
+    Lambda = 17: habit gamma = 0.5, sigma = 1, rho = 0.6771 half-life   7.89  c on impact   -9.51%  saving on impact  22.83%  lowest  20.83% (year 300.0)  peak  24.04% (year   3.1)  dip no   overshoot yes  capital overshoot 0.000%
+    Lambda = 17: habit gamma = 1, sigma = 5, rho = 2.6711 half-life   7.89  c on impact   -0.74%  saving on impact  15.35%  lowest  15.35% (year   0.0)  peak  22.63% (year  16.7)  dip yes  overshoot yes  capital overshoot 0.079%
+    Lambda = 17: habit gamma = 1, sigma = 5, rho = 84.9944 half-life   7.89  c on impact   -0.12%  saving on impact  14.82%  lowest  14.82% (year   0.0)  peak  24.21% (year   4.5)  dip yes  overshoot yes  capital overshoot 0.000%
+    Lambda = 17 (half-life 7.89): habit gamma = 0.5, sigma = 5: no rho gives this half-life (range of the half-life on the grid: 11.01 to 688.80)
+
+B4. The three pairs (gamma, sigma) of Carroll, Overland and Weil (2000, p. 350) with their rho = 0.2 (p. 345, note 9):
+    habit gamma = 0.25, sigma = 3.67, rho = 0.2  half-life  14.94  c on impact   -6.91%  saving on impact  20.62%  lowest  20.62% (year   0.0)  peak  21.35% (year  12.6)  dip yes  overshoot yes  capital overshoot 0.000%
+    habit gamma = 0.5, sigma = 5, rho = 0.2      half-life  13.45  c on impact   -5.26%  saving on impact  19.21%  lowest  19.21% (year   0.0)  peak  21.25% (year  23.2)  dip yes  overshoot yes  capital overshoot 0.000%
+    habit gamma = 0.75, sigma = 9, rho = 0.2     half-life  15.01  c on impact   -3.38%  saving on impact  17.60%  lowest  17.60% (year   0.0)  peak  21.20% (year  43.0)  dip yes  overshoot yes  capital overshoot 0.082%
+
+B5. Sensitivity. Change of consumption on impact (%), saving on impact (%), peak saving (%) and its year;
+    D = saving dips below the steady state, O = saving rises above it at some date.
+    sigma = 0.5
+      gamma \ rho                            0.05                            0.2                              1                              5
+      0           -16.88 29.12 29.12   0.0 -O   -16.88 29.12 29.12   0.0 -O   -16.88 29.12 29.12   0.0 -O   -16.88 29.12 29.12   0.0 -O
+      0.25        -15.83 28.22 28.22   0.0 -O   -15.35 27.81 27.81   0.0 -O   -15.12 27.61 27.61   0.0 -O   -15.06 27.56 27.57   0.1 -O
+      0.5         -14.63 27.20 27.20   0.0 -O   -13.46 26.20 26.20   0.0 -O   -12.86 25.68 25.81   0.8 -O   -12.70 25.55 26.44   0.6 -O
+      0.75        -13.24 26.01 26.01   0.0 -O   -11.01 24.11 24.11   0.0 -O    -9.71 23.00 24.66   2.6 -O    -9.35 22.69 25.61   1.0 -O
+      0.9         -12.27 25.19 25.19   0.0 -O    -9.04 22.43 22.90   5.8 -O    -6.86 20.57 24.01   4.4 DO    -6.19 20.00 25.09   1.6 DO
+      1           -11.56 24.58 24.58   0.0 -O    -7.30 20.94 22.40  11.3 -O    -3.51 17.71 23.19   9.0 DO    -1.56 16.05 23.97   5.3 DO
+    sigma = 1
+      gamma \ rho                            0.05                            0.2                              1                              5
+      0           -12.72 25.57 25.57   0.0 -O   -12.72 25.57 25.57   0.0 -O   -12.72 25.57 25.57   0.0 -O   -12.72 25.57 25.57   0.0 -O
+      0.25        -11.90 24.87 24.87   0.0 -O   -11.47 24.50 24.50   0.0 -O   -11.23 24.30 24.67   1.3 -O   -11.17 24.24 25.23   0.6 -O
+      0.5         -10.98 24.08 24.08   0.0 -O    -9.99 23.24 23.31   2.2 -O    -9.43 22.76 24.31   2.6 -O    -9.27 22.63 25.12   0.9 -O
+      0.75         -9.94 23.19 23.19   0.0 -O    -8.14 21.66 22.62   8.3 -O    -7.05 20.73 23.94   4.2 DO    -6.74 20.47 24.96   1.4 DO
+      0.9          -9.22 22.59 22.59   0.0 -O    -6.69 20.42 22.29  13.2 DO    -4.96 18.95 23.56   6.3 DO    -4.43 18.50 24.74   2.1 DO
+      1            -8.70 22.14 22.14   0.0 -O    -5.42 19.34 22.05  19.0 DO    -2.55 16.90 22.87  12.2 DO    -1.12 15.68 23.67   6.9 DO
+    sigma = 5
+      gamma \ rho                            0.05                            0.2                              1                              5
+      0            -7.08 20.75 20.83 300.0 D-    -7.08 20.75 20.83 300.0 D-    -7.08 20.75 20.83 300.0 D-    -7.08 20.75 20.83 300.0 D-
+      0.25         -6.54 20.30 20.91  53.5 DO    -6.20 20.01 21.01  20.4 DO    -6.01 19.85 21.13   5.8 DO    -5.96 19.80 21.18   1.6 DO
+      0.5          -5.98 19.82 21.01  57.0 DO    -5.26 19.21 21.25  23.2 DO    -4.84 18.85 21.59   6.9 DO    -4.73 18.75 21.79   1.9 DO
+      0.75         -5.39 19.31 21.11  64.3 DO    -4.20 18.30 21.49  29.0 DO    -3.46 17.67 22.16   9.3 DO    -3.25 17.49 22.69   2.7 DO
+      0.9          -5.01 18.99 21.18  70.7 DO    -3.45 17.66 21.60  36.2 DO    -2.39 16.76 22.44  13.1 DO    -2.06 16.48 23.40   4.1 DO
+      1            -4.74 18.76 21.23  76.3 DO    -2.84 17.14 21.64  46.1 DO    -1.26 15.80 22.21  24.5 DO    -0.53 15.17 22.92  13.1 DO
+    Output falls on impact by 7.17%: saving dips on impact iff consumption falls by less.
+    Smallest gamma for which saving dips on impact (bisection on gamma, tolerance 1e-6):
+      sigma = 0.5, rho = 0.2: no change of sign on [0, 1] (saving on impact minus steady state: +8.29 at gamma = 0, +0.11 at gamma = 1)
+      sigma = 0.5, rho = 1: gamma = 0.8868
+      sigma = 0.5, rho = 5: gamma = 0.8615
+      sigma = 1, rho = 0.2: gamma = 0.8546
+      sigma = 1, rho = 1: gamma = 0.7394
+      sigma = 1, rho = 5: gamma = 0.7140
+      sigma = 5, rho = 0.2: no change of sign on [0, 1] (saving on impact minus steady state: -0.08 at gamma = 0, -3.70 at gamma = 1)
+      sigma = 5, rho = 1: no change of sign on [0, 1] (saving on impact minus steady state: -0.08 at gamma = 0, -5.04 at gamma = 1)
+      sigma = 5, rho = 5: no change of sign on [0, 1] (saving on impact minus steady state: -0.08 at gamma = 0, -5.66 at gamma = 1)
+
+B6. Loss of 50% of capital:
+    growth utility, Lambda = 0.2                 half-life  11.64  c on impact   +0.00%  saving on impact   0.26%  lowest   0.26% (year   0.0)  peak  25.37% (year  24.1)  dip yes  overshoot yes  capital overshoot 1.868%
+    growth utility, Lambda = 17                  half-life   7.89  c on impact   +0.00%  saving on impact   0.26%  lowest   0.26% (year   0.0)  peak  30.34% (year   4.3)  dip yes  overshoot yes  capital overshoot 0.000%
+    habit gamma = 1, sigma = 1, rho = 0.2        half-life  11.22  c on impact  -17.37%  saving on impact  17.59%  lowest  17.59% (year   0.0)  peak  24.26% (year  18.4)  dip yes  overshoot yes  capital overshoot 0.929%
+    habit gamma = 1, sigma = 1, rho = 17         half-life   7.89  c on impact   -1.97%  saving on impact   2.22%  lowest   2.22% (year   0.0)  peak  30.31% (year   4.2)  dip yes  overshoot yes  capital overshoot 0.000%
+    habit gamma = 0.5, sigma = 5, rho = 0.2      half-life  13.45  c on impact  -15.95%  saving on impact  16.16%  lowest  16.16% (year   0.0)  peak  22.04% (year  22.8)  dip yes  overshoot yes  capital overshoot 0.000%
+    habit gamma = 0.75, sigma = 9, rho = 0.2     half-life  15.01  c on impact  -11.12%  saving on impact  11.34%  lowest  11.34% (year   0.0)  peak  22.00% (year  41.0)  dip yes  overshoot yes  capital overshoot 0.294%
+
+B7. The limit rho -> infinity. Habit model with utility u(rho (c - h)/h) = u(g), u the CARA utility of the paper;
+    formulation 2. Reported: consumption on impact, saving on impact, peak, and the largest distance of the
+    saving path from that of the growth-utility model after year 1 (points).
+    Lambda = 0.2, rho =      1: c on impact  -1.266%, saving on impact 15.800%, peak 22.208% (year 24.5), distance 0.9723
+    Lambda = 0.2, rho =     10: c on impact  -0.131%, saving on impact 14.832%, peak 22.259% (year 25.4), distance 0.1009
+    Lambda = 0.2, rho =    100: c on impact  -0.013%, saving on impact 14.732%, peak 22.264% (year 25.5), distance 0.0101
+    Lambda = 0.2, rho =   1000: c on impact  -0.001%, saving on impact 14.721%, peak 22.265% (year 25.5), distance 0.0010
+    Lambda = 0.2, growth utility: c on impact   0.000%, saving on impact 14.720%, peak 22.265% (year 25.5)
+    Lambda = 17, rho =      1: c on impact  -9.854%, saving on impact 23.124%, peak 24.291% (year  2.6), distance 3.4878
+    Lambda = 17, rho =     10: c on impact  -1.021%, saving on impact 15.591%, peak 24.198% (year  4.4), distance 0.3634
+    Lambda = 17, rho =    100: c on impact  -0.102%, saving on impact 14.808%, peak 24.209% (year  4.5), distance 0.0365
+    Lambda = 17, rho =   1000: c on impact  -0.010%, saving on impact 14.729%, peak 24.210% (year  4.5), distance 0.0036
+    Lambda = 17, growth utility: c on impact   0.000%, saving on impact 14.720%, peak 24.210% (year  4.5)
+    identity check: habit gamma = sigma = 1, rho = 0.2 against utility ln(g + rho) of the habit's growth rate: largest relative difference of c 4.4e-16
+    same utility of the growth rate, consumption in the place of the habit (the paper's model, HARA sigma = 1, a = -0.2):
+    growth utility, u = ln(g + 0.2)              half-life  11.64  c on impact   +0.00%  saving on impact  14.72%  lowest  14.72% (year   0.0)  peak  22.27% (year  25.6)  dip yes  overshoot yes  capital overshoot 0.515%
+
+B8. Ratchet with neoclassical technology: log utility, consumption inherited, rate of decline at most d.
+    Plan: c falls at the rate d until (k, c) reaches the saddle path of the log Ramsey model, then follows it.
+    smallest d with a feasible plan after a loss of 20%: 0.2060% a year (bisection; below it capital reaches zero).
+    smallest d with a feasible plan after a loss of 50%: 1.6271% a year.
+    at d = 0.2101% (2% above the smallest feasible d) the junction is in year 79.9.
+    d =  0.4199%: junction in year  25.50 at k/k* = 0.8392; saving on impact 14.72%, lowest 14.72% (year 0.0), peak 24.59% (year 25.5); largest multiplier psi on the first phase 0.0e+00 (must be <= 0), psi(0) = -3.654; junction date with the Ramsey policy computed from 0.3 k*: difference 3.6e-08 years   [d set so that saving peaks in year 25.5 (growth utility, Lambda = 0.2)]
+    d =  2.7243%: junction in year   4.50 at k/k* = 0.8180; saving on impact 14.72%, lowest 14.72% (year 0.0), peak 25.12% (year 4.5); largest multiplier psi on the first phase 0.0e+00 (must be <= 0), psi(0) = -0.264; junction date with the Ramsey policy computed from 0.3 k*: difference 1.9e-08 years   [d set so that saving peaks in year 4.5 (growth utility, Lambda = 17)]
+    d =  1.0000%: junction in year  11.21 at k/k* = 0.8323; saving on impact 14.72%, lowest 14.72% (year 0.0), peak 24.76% (year 11.2); largest multiplier psi on the first phase 0.0e+00 (must be <= 0), psi(0) = -0.900; junction date with the Ramsey policy computed from 0.3 k*: difference 3.6e-09 years   [sensitivity]
+    d =  2.0000%: junction in year   5.98 at k/k* = 0.8222; saving on impact 14.72%, lowest 14.72% (year 0.0), peak 25.01% (year 6.0); largest multiplier psi on the first phase 0.0e+00 (must be <= 0), psi(0) = -0.377; junction date with the Ramsey policy computed from 0.3 k*: difference 1.1e-08 years   [sensitivity]
+    d =  5.0000%: junction in year   2.55 at k/k* = 0.8113; saving on impact 14.72%, lowest 14.72% (year 0.0), peak 25.28% (year 2.6); largest multiplier psi on the first phase 0.0e+00 (must be <= 0), psi(0) = -0.135; junction date with the Ramsey policy computed from 0.3 k*: difference 7.9e-09 years   [sensitivity]
+    In every case the saving rate falls on impact to the value of the growth-utility model, and peaks at the junction,
+    above the steady state: the ratchet also dips and overshoots.
+
+============================== PART A (continued): checks on the computed paths ==============================
+A4. Over the 26 habit paths of B2, B3, B4 and B6:
+    two formulations (original variables; x = ln h, K = k + h/rho): largest relative difference of c over [0, 300]: 4.2e-11;
+    refinement (horizon 600 -> 900, initial nodes 4,001 -> 12,001, tolerance 1e-9 -> 1e-11): consumption on impact changes by at most 3.1e-11 (relative), the saving path by at most 4.6e-09 points;
+    price of capital: smallest lam(t)/lam* on any path 0.9848 (positive on every path);
+    convergence: largest relative distance of (k, h, c) from the steady state at year 300: 1.0e-06;
+    largest capital on any path, relative to golden-rule capital: 0.4987 (below one: y is increasing along every path);
+    smallest c/h on any path: 0.8263 (positive: the constraint c >= 0 does not bind);
+    paths for which formulation 1 was restarted from the solution of formulation 2: 4.
+
+A6. For a utility w(g) of the growth rate of the habit alone, with theta = m h (1 + y'(k)/rho)/w'(g), the conditions are
+    g' = Lambda_w(g) (theta - beta),  theta' = theta [theta + g - y'(k) + y''(k) k'/(rho + y'(k))],  with k = K - h/rho:
+    the system of Section 5 of the paper plus one term in y''/(rho + y'). Residuals on computed paths (derivatives by
+    central differences on a grid of 0.001 year, years 0.01 to 100, relative to the largest |g'| or |theta'|):
+    GrowthHabit(CARA(psi=0.2), rho=1.0): g' equation 6.6e-10; theta' equation 8.0e-10; theta' equation without the new term 2.3e-02; theta(100) = 0.030007 (beta = 0.03)
+    Habit(gamma=1.0, sigma=1.0, rho=0.2): g' equation 6.7e-10; theta' equation 6.7e-10; theta' equation without the new term 9.8e-02; theta(100) = 0.030002 (beta = 0.03)
+    Habit(gamma=1.0, sigma=5.0, rho=1.0): g' equation 6.7e-10; theta' equation 8.1e-10; theta' equation without the new term 2.3e-02; theta(100) = 0.030007 (beta = 0.03)
+
+A5. Direct maximization of the objective, without any optimality condition. Horizon 120, 120 intervals (finer near 0),
+    growth rate of the habit constant on each interval, capital by Runge-Kutta; continuation value: steady-state value
+    plus steady-state prices times the distance from the steady state. Two starting plans: (1) the habit falls at 0.4%
+    a year for 60 years; (2) the computed path with every growth rate multiplied by 1.5, plus 0.2% sin(t).
+    gamma = 1, sigma = 1, rho = 0.2, start 1: value at start -0.470136, maximized -0.15308236, computed path (same discretization) -0.15308238; largest |g - g of the computed path| 9.3e-06; consumption over the first interval (0.0083 years) relative to c*: 0.94586 against 0.94581 (106 iterations)
+    gamma = 1, sigma = 1, rho = 0.2, start 2: value at start -0.202165, maximized -0.15308236, computed path (same discretization) -0.15308238; largest |g - g of the computed path| 9.5e-06; consumption over the first interval (0.0083 years) relative to c*: 0.94586 against 0.94581 (68 iterations)
+      500 random variations of the computed path: 249 feasible, 249 of them with a lower value (largest value minus that of the computed path: -9.23e-04)
+    gamma = 0.5, sigma = 5, rho = 0.2, start 1: value at start -4.141442, maximized -3.45785265, computed path (same discretization) -3.45785267; largest |g - g of the computed path| 1.7e-05; consumption over the first interval (0.0083 years) relative to c*: 0.94743 against 0.94741 (101 iterations)
+    gamma = 0.5, sigma = 5, rho = 0.2, start 2: value at start -3.551448, maximized -3.45785265, computed path (same discretization) -3.45785267; largest |g - g of the computed path| 9.4e-06; consumption over the first interval (0.0083 years) relative to c*: 0.94744 against 0.94741 (103 iterations)
+      500 random variations of the computed path: 261 feasible, 261 of them with a lower value (largest value minus that of the computed path: -2.18e-03)
+    gamma = 0.5, sigma = 0.5, rho = 0.2, start 1: value at start 72.960579, maximized 74.45433759, computed path (same discretization) 74.45433752; largest |g - g of the computed path| 1.1e-04; consumption over the first interval (0.0083 years) relative to c*: 0.86599 against 0.86553 (161 iterations)
+    gamma = 0.5, sigma = 0.5, rho = 0.2, start 2: value at start 74.243003, maximized 74.45433761, computed path (same discretization) 74.45433752; largest |g - g of the computed path| 3.9e-05; consumption over the first interval (0.0083 years) relative to c*: 0.86550 against 0.86553 (210 iterations)
+      500 random variations of the computed path: 271 feasible, 271 of them with a lower value (largest value minus that of the computed path: -2.02e-03)
+    gamma = 0.75, sigma = 9, rho = 0.2, start 1: value at start -2.198723, maximized -1.76763462, computed path (same discretization) -1.76763471; largest |g - g of the computed path| 9.1e-06; consumption over the first interval (0.0083 years) relative to c*: 0.96621 against 0.96619 (54 iterations)
+    gamma = 0.75, sigma = 9, rho = 0.2, start 2: value at start -1.833093, maximized -1.76763462, computed path (same discretization) -1.76763471; largest |g - g of the computed path| 9.5e-06; consumption over the first interval (0.0083 years) relative to c*: 0.96621 against 0.96619 (72 iterations)
+      500 random variations of the computed path: 246 feasible, 246 of them with a lower value (largest value minus that of the computed path: -2.86e-04)
+

@@ -1,0 +1,14 @@
+CARA utility, r = 5%, beta = 3%; cost of a levy that moves z = c/k from z0 to z1 = z0/(1 - ell)
+columns: Lambda, z0 (%), z1 (%), levy rate ell (%), growth-utility loss V(z0) - V(z1), log loss psi0*ln(z1/z0) with psi0 = u'(r - beta), ratio
+Lambda = 0.2: accuracy check V(beta) = -6.032249 against u(r-beta)/beta = -6.032249
+  Lambda = 0.2: z0 = 3.0, z1 = 4.0, ell = 25.0%: growth loss 0.2795, log loss 0.2603, ratio 1.074
+  Lambda = 0.2: z0 = 3.0, z1 = 6.0, ell = 50.0%: growth loss 0.7560, log loss 0.6272, ratio 1.205
+  Lambda = 0.2: z0 = 1.5, z1 = 3.0, ell = 50.0%: growth loss 0.5425, log loss 0.6272, ratio 0.865
+  Lambda = 0.2: z0 = 2.0, z1 = 2.5, ell = 20.0%: growth loss 0.1774, log loss 0.2019, ratio 0.879
+  Lambda = 0.2: z0 = 4.0, z1 = 5.0, ell = 20.0%: growth loss 0.2481, log loss 0.2019, ratio 1.229
+Lambda = 1.0: accuracy check V(beta) = -32.673289 against u(r-beta)/beta = -32.673289
+  Lambda = 1: z0 = 3.0, z1 = 4.0, ell = 25.0%: growth loss 0.2901, log loss 0.2820, ratio 1.029
+  Lambda = 1: z0 = 3.0, z1 = 6.0, ell = 50.0%: growth loss 0.7306, log loss 0.6794, ratio 1.075
+  Lambda = 1: z0 = 1.5, z1 = 3.0, ell = 50.0%: growth loss 0.6400, log loss 0.6794, ratio 0.942
+  Lambda = 1: z0 = 2.0, z1 = 2.5, ell = 20.0%: growth loss 0.2076, log loss 0.2187, ratio 0.949
+  Lambda = 1: z0 = 4.0, z1 = 5.0, ell = 20.0%: growth loss 0.2374, log loss 0.2187, ratio 1.085
