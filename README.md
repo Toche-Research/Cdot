@@ -1,13 +1,14 @@
-# Prepared for Economica
+# Submitted to Economica, 5 December 2026
 
-A record of what was prepared for this journal. When the paper is uploaded, this file records the date, and from then on nothing in this folder is edited; a later submission of the same paper gets its own `_submission_N/` folder beside this one.
+A record of what was sent. Nothing in this folder is edited after the day of the submission; a later submission of the same paper gets its own `_submission_N/` folder beside this one.
 
 ## Submission
 
 - Title as submitted: "Habit Formation as a Preference for Growth"
 - Journal: Economica
-- Date of submission: not yet submitted
-- Status: Files prepared; no record here of the upload.
+- Date of submission: 5 December 2026
+- Manuscript number: not yet recorded
+- Status: Under review.
 - Code: https://github.com/Toche-Research/Cdot
 
 ## What is here
