@@ -1,4 +1,0 @@
-(1) sigma>1: largest eigenvalue of the Hessian in (x,g), relative to its largest entry: -3.65e-13 (<= 0 up to rounding means concave)
-(2) sigma>1, gamma < sigma/(sigma-1): share of points where the Hessian in (c,h) has a positive eigenvalue: 1.000
-(3) sigma<1, gamma<1: share of points where the Hessian in (x,g) has a positive eigenvalue: 1.000
-(4) mixtures of feasible paths: 297 trials, 0 violations of feasibility or of concavity of the value

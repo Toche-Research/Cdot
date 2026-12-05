@@ -1,0 +1,195 @@
+% Comparison with habit formation and ratchets. Input in cdot.tex before the Conclusion.
+% Every number is in code/out/compare_habit.txt
+% (code/scripts/compare_habit.py); the table body is tables/tbl_compare_habit_article.tex.
+
+\section{Comparison with habit formation and ratchets}\label{sec:compare}
+\subsection{After a loss of capital}\label{sec:loss}
+This subsection compares the growth-rate model with two models in which consumption also adjusts slowly: an internal
+habit and a ratchet. The three consumers face the linear technology of Section~\ref{sec:pe} with $r=5\%$ and $\beta=3\%$, and
+all three have the long run of log utility, $c/k\to\beta$ and growth at $r-\beta$, so that the comparison concerns the
+transition only. Each consumer is on the balanced path and loses a fraction $\ell$ of capital at date $0$. The subsection
+reports the response of consumption on impact, the speed of the adjustment and the path of the saving rate. Its last paragraph repeats the loss of capital with the neoclassical technology of
+Section~\ref{sec:ge}.
+
+\paragraph{The habit consumer.} Instantaneous utility is $\ln c-\gamma\ln h$, with $0<\gamma\le1$, and the habit stock follows
+$\dot h=\rho\,(c-h)$, with $h_0$ given. Consumption is a control. The consumer takes into account the effect of
+consumption on the future habit stock, so the habit is internal. This is the logarithmic case of the instantaneous utility
+$(c/h^\gamma)^{1-\eta}/(1-\eta)$ of \citet[p.~345]{Carroll:Overland:Weil:2000}, who assume $0\le\gamma<1$ and
+$\eta>1$, so the case used here is outside the assumed range. In the model of Carroll, Overland and Weil the balanced growth rate is
+$(r-\beta)/(\gamma(1-\eta)+\eta)$ \citep[p.~347, equation~(10)]{Carroll:Overland:Weil:2000}, which is $r-\beta$ if
+$\eta=1$ or $\gamma=1$ and otherwise depends on the strength of the habit. The logarithmic case is used here because its
+long run is that of log utility for every $\gamma$ and $\rho$. The three pairs $(\gamma,\eta)$ of Carroll, Overland and
+Weil are solved numerically with the neoclassical technology in Table~\ref{tab:habit-ge}, and with the linear technology in
+the working paper.
+
+\begin{corollary}[Logarithmic habit]\label{prop:habit}
+Let $y(k)=rk$ with $r$ constant and $\rho+r>0$, $0<\gamma\le1$ and $\rho>0$. Write $g^h=\dot h/h$ for the growth rate of the
+habit stock and $\tilde K=(\rho k+h)/(\rho+r)$, which is the variable $K$ of Section~\ref{sec:habit} divided by $1+r/\rho$.
+Then $c=h\,(1+g^h/\rho)$, $\dot{\tilde K}=r\tilde K-h$, and, on every admissible path,
+\begin{equation}\label{eq:habit-equiv}
+\int_0^\infty e^{-\beta t}\,[\ln c_t-\gamma\ln h_t]\,\dd t=\frac{1-\gamma}{\beta}\ln h_0+\int_0^\infty e^{-\beta t}\,W(g^h_t)\,\dd t,
+\qquad W(g)=\ln\Big(1+\frac{g}{\rho}\Big)+\frac{1-\gamma}{\beta}\,g .
+\end{equation}
+The habit problem is therefore problem \eqref{eq:P} with the habit stock $h$ in the place of consumption, $\tilde K$ in the
+place of wealth and $W$ in the place of $u$. $W$ is strictly concave on $(-\rho,\infty)$ for every $\gamma$, and
+increasing on that interval if and only if $\gamma\le1$; $W'(g)\to\infty$ as $g\downarrow-\rho$, and the tolerance is
+$\Lambda_W(g)=(\rho+g)+(1-\gamma)(\rho+g)^2/\beta$. $W$ satisfies Assumption~\ref{ass:u} if and only if $\gamma=1$.
+\end{corollary}
+\noindent This is Proposition~\ref{prop:puregrowth}(i) and (ii), with $v=\ln$ and $b=1-\gamma$. The constraint $k\ge0$ is
+$h/\tilde K\le\rho+r$, the bound $z<r-a$ of Proposition~\ref{prop:pe} with $a=-\rho$. The results of this subsection are for a
+linear technology, except the paragraph on the neoclassical technology at the end.
+
+With $\gamma=1$, $W(g)=\ln(1+g/\rho)$ satisfies Assumption~\ref{ass:u} and is the HARA utility function of
+Section~\ref{sec:model} with $\sigma=1$ and floor $a=-\rho$. Proposition~\ref{prop:pe} then applies as stated, with
+$\tilde z=h/\tilde K$ in the place of $z$:
+\begin{equation}\label{eq:habit-system}
+\dot g^h=\Lambda_W(g^h)\,(\tilde z-\beta),\qquad \dot{\tilde z}=(\tilde z+g^h-r)\,\tilde z,\qquad
+\Lambda_W^*=(\rho+r-\beta)\Big[1+\frac{(1-\gamma)(\rho+r-\beta)}{\beta}\Big],
+\end{equation}
+with stable eigenvalue $\varepsilon_W=\big(\beta-\sqrt{\beta^2+4\beta\Lambda_W^*}\big)/2$. With $\gamma<1$,
+$W'(g)\to(1-\gamma)/\beta>0$ as $g\to\infty$, so Assumption~\ref{ass:u} fails and Proposition~\ref{prop:pe} does not apply. For $\gamma<1$ the corresponding statements are the statements of Proposition~\ref{prop:exist-l} with $\eta=1$, whose
+conditions hold here ($\zeta=0$ and $\bar g=r-\beta>-\rho$): the first-order conditions are \eqref{eq:habit-system}, the
+stable manifold $g^h=G_W(\tilde z)$ exists on $(0,\rho+r)$ and is decreasing, the path on it is the unique optimum, and
+$\tilde z$ and $g^h$ are monotone along it.
+
+\begin{corollary}[Response on impact]\label{cor:impact}
+A consumer on the balanced path loses a fraction $\ell\in(0,1)$ of capital at date $0$.
+\begin{enumerate}
+\item[(i)] With growth utility consumption does not change at date $0$.
+\item[(ii)] With the logarithmic habit, $\tilde z$ rises from $\beta$ to
+$\tilde z_1=\beta\,(\rho+r)/(\rho+r-\ell(\rho+r-\beta))$ and consumption falls at date $0$ by the factor
+$(\rho+G_W(\tilde z_1))/(\rho+r-\beta)<1$, where $G_W$ is the stable manifold of \eqref{eq:habit-system}. To first order
+in $\ell$,
+\begin{equation}\label{eq:impact}
+\Delta\ln c_0=-\frac{\Lambda_W^*}{|\varepsilon_W|}\,\frac{\beta}{\rho+r}\,\ell .
+\end{equation}
+The coefficient of $\ell$ is $-1$ when $\gamma=0$ (log utility), tends to $-\sqrt{1-\gamma}$ as $\rho\to\infty$ when
+$\gamma<1$, and tends to zero as $\rho\to\infty$ when $\gamma=1$.
+\end{enumerate}
+\end{corollary}
+\noindent Part (i) is Proposition~\ref{prop:jumps}. For (ii), on the balanced path $h/k=\beta\rho/(\rho+r-\beta)$, so the
+share of $\rho k$ in $\rho k+h$ is $(\rho+r-\beta)/(\rho+r)$ and the loss lowers $\tilde K$ by the fraction
+$\ell(\rho+r-\beta)/(\rho+r)$; $h$ does not change, which gives $\tilde z_1$. The growth rate of the habit jumps from
+$r-\beta$ to $G_W(\tilde z_1)$, and $c=h(1+g^h/\rho)$ gives the factor. $G_W$ is decreasing (Proposition~\ref{prop:exist-l}(iii)), so the
+factor is below one.
+The slope of $G_W$ at $\beta$ is $\Lambda_W^*/\varepsilon_W$ (Proposition~\ref{prop:pe}(ii)), which gives
+\eqref{eq:impact}. With $\gamma=0$, $\Lambda_W^*=y(1+y/\beta)$ and $\varepsilon_W=-y$ with $y=\rho+r-\beta$, so the
+coefficient is $-(\beta+y)/(\rho+r)=-1$. As $\rho\to\infty$, $\Lambda_W^*/|\varepsilon_W|$ is asymptotically equal to $\rho\sqrt{1-\gamma}/\beta$ when $\gamma<1$ and to $\sqrt{\rho/\beta}$ when $\gamma=1$.
+
+The corollary states the difference between the two models for the logarithmic habit. In that model, consumption falls on impact for every finite $\rho$ and every size of loss. The same holds for the instantaneous utility
+$(c/h^\gamma)^{1-\eta}/(1-\eta)$ with the linear technology under the conditions of Proposition~\ref{prop:exist-l}: the
+optimal policy is $c=h\,P(\tilde z)/\rho$ with $P$ strictly decreasing, and a loss of capital raises $\tilde z$. The fall is small only when $\gamma=1$ and the habit adjusts quickly, which is the case in which the habit
+model approaches the growth-rate model.
+
+\paragraph{The ratchet.} The ratchet consumer has log utility of levels and inherits $c_0$, and consumption may not
+fall faster than at the rate $\nu>0$: $\dot c/c\ge-\nu$. This is the constraint that the introduction attributes
+to \citet{Dybvig:1995}, with log utility and without risk. By Proposition~\ref{prop:equiv}, it is the growth-rate
+model with the instantaneous utility $u(g)=g$ for $g\ge-\nu$ and no admissible growth rate below $-\nu$. The solution is
+$c_t=\max\{c_0e^{-\nu t},Ae^{(r-\beta)t}\}$, with $A$ set by the budget: these are the first-order conditions of the
+problem in which only the constraints $\ln c_t\ge\ln c_0-\nu t$ are kept, and the resulting path satisfies the
+constraints that were dropped. No plan is feasible if $z_0\ge r+\nu$.
+
+\paragraph{Parameters.} The growth-rate consumer has a CARA utility function with $\Lambda=0.2$ or $\Lambda=1$, two of the
+values of Table~\ref{tab:speed}, with half-lives of $10.8$ and $4.4$ years. For each $\Lambda$ and each
+$\gamma\in\{1,0.75,0.5,0.25\}$, $\rho$ is chosen so that $\Lambda_W^*=\Lambda$: the habit model then has the stable
+eigenvalue of the growth-rate model, and the two linearised systems, in $(z,g)$ and in $(\tilde z,g^h)$, coincide. The
+ratchet reaches $c/k=\beta$ in finite time and has no eigenvalue; $\nu$ is chosen so that, after a loss of $25$ per
+cent, the gap $c/k-\beta$ is halved at the same date as in the growth-rate model.
+
+\begin{table}[tb]\centering\small
+\caption{Growth utility, internal habit and ratchet after a loss of capital, linear technology, $r=5\%$, $\beta=3\%$.
+Each consumer is on the balanced path ($c/k=3\%$, growth $2$ per cent, saving rate $1-c/(rk)=40\%$) and loses a fraction
+of capital at date $0$. In the first two blocks, the habit parameter $\rho$ gives the habit model the stable
+eigenvalue of the growth-rate model, and the ratchet rate $\nu$ gives the ratchet the same half-time after a loss of
+$25$ per cent.}\label{tab:compare}
+\inputtblr{colspec={lccccc}}{\toprule
+& \SetCell[c=2]{c} Adjustment, years & & \SetCell[c=3]{c} After a loss of $25$ per cent & & \\
+\cmidrule{2-3}\cmidrule{4-6}
+& half-life & half-time & $\Delta c_0$, \% & saving, \% & overshoot\\
+\midrule}{tables/tbl_compare_habit_article.tex}{\bottomrule}
+\begin{minipage}{0.95\textwidth}\footnotesize\medskip
+Notes: half-life: $\ln2/|\varepsilon|$, with $\varepsilon$ the stable eigenvalue. Half-time: years until $c/k-\beta$ is
+half its value just after the loss of $25$ per cent. $\Delta c_0$: change of consumption at date $0$. Saving: the saving rate
+$1-c/(rk)$ just after the loss. Overshoot: whether the saving rate ever exceeds its balanced-path value.
+$^{\dagger}$For the ratchet the first column is the number of years during which the constraint binds. The working paper
+reports the habit model at the parameter values of \citet{Carroll:Overland:Weil:2000}, two measures of the loss of
+value, and the numerical checks.
+\end{minipage}
+\end{table}
+
+\paragraph{Where the models differ.} Table~\ref{tab:compare} reports the results. The first
+difference is the response on impact. After a loss of $25$ per cent, consumption does not move at date $0$ under growth
+utility or under the ratchet. Under the logarithmic habit with the half-life of $10.8$ years, consumption falls at once
+by $11.7$ per cent when $\gamma=1$ and by $23.5$ per cent when $\gamma=0.25$, against $25$ per cent under log utility;
+with the half-life of $4.4$ years the fall is $5.4$ to $22.8$ per cent. Across the logarithmic rows of Table~\ref{tab:compare}, the fall is therefore between $22$ and $94$ per cent of the fall under log utility. It is smaller
+still when $\gamma=1$ and the habit adjusts quickly: at the half-life of one year ($\Lambda=17$, $\rho=17$) consumption
+falls by $1.3$ per cent on impact, $5$ per cent of the fall under log utility, and the habit model is then close to the
+growth-rate model in every column. The saving rate on impact differs accordingly: it falls from $40$ to $20$ per cent under growth utility and the
+ratchet, and to between $24$ and $39$ per cent under the logarithmic habit.
+
+The second difference is the long run. Under growth utility, the long run is that of log utility for every utility function
+(Proposition~\ref{prop:pe}). In the habit model of Carroll, Overland and Weil the balanced growth rate,
+$(r-\beta)/(\gamma(1-\eta)+\eta)$, depends on $\gamma$ and $\eta$ in the range that Carroll, Overland and Weil assume, $\gamma<1$ and
+$\eta>1$; it equals $r-\beta$ if $\eta=1$ or if $\gamma=1$. The third is the number of
+parameters: the inherited state of the growth-rate model is consumption, which is observed, whereas the habit model
+needs the rate $\rho$ and an initial habit stock.
+
+\paragraph{Where the models do not differ.} First, with linear technology, the saving rate falls on impact and returns to its
+balanced-path value from below in all three models, and never exceeds it: $c/k$ converges monotonically
+(Proposition~\ref{prop:pe}(iii) and, for the habit, the computed paths). \citet[p.~350 and Figure~3]{Carroll:Overland:Weil:2000} report the same experiment for the
+habit model, the destruction of $10$ per cent of capital with linear technology and balanced growth of $2$ per cent: saving falls on impact and returns slowly.\footnote{Carroll, Overland and Weil report that saving returns halfway after $11.6$, $6.8$ and $5.2$ years for $\gamma=0.75$, $0.5$ and $0.25$. The computation of this paper at the same $(\gamma,\eta,\rho)$ and growth rate gives $10.4$ to $10.5$, $5.7$ to $5.8$ and $4.1$ years for rates of time preference between $1$ and $9$ per cent, about one year less; the rates of time preference and of depreciation of the 2000 paper are not stated with the figure.}
+The fall of saving on impact is therefore not specific to growth utility. With a neoclassical technology the saving rate rises above its steady-state value after the fall, in the growth-rate
+model (Section~\ref{sec:ge}), in the ratchet, and in the habit model when consumption falls by less than output on impact
+(Table~\ref{tab:habit-ge} below).
+
+Second, the logarithmic habit model has the same structure as the growth-rate model with linear technology: it is invariant to scale, its
+dynamics reduce to one ratio, and its half-life has the closed form of Proposition~\ref{prop:pe}(ii) with $\Lambda_W^*$.
+Closed forms and scale invariance are therefore shared with that model, and both models have two state variables
+under neoclassical technology, $(k,c)$ in the growth-rate model and $(k,h)$ in the habit model.
+
+\paragraph{Neoclassical technology.} Table~\ref{tab:habit-ge} repeats the experiment of Section~\ref{sec:ge}, a loss of
+$20$ per cent of capital at the steady state, for the habit consumer, whose habit stock is at its steady-state value, and
+for the ratchet consumer. Output falls by $7.2$ per cent on impact, so the saving rate falls on impact if
+and only if consumption falls by less than $7.2$ per cent. In the growth-rate model and in the ratchet consumption does
+not change on impact, and the saving rate falls from $20.8$ to $14.7$ per cent, for every $\Lambda$ and every
+rate $\nu$ of the ratchet. The consumption of the habit consumer falls at once, by $0.6$ to $11.8$ per cent in the table,
+against $12.7$ per cent under log utility. When it falls by less than output, which is the case with $\gamma=1$ and with
+the parameter values of Carroll, Overland and Weil, the saving rate falls on impact and later rises above its
+steady-state value, as in the growth-rate model, with a smaller fall. When it falls by more than output, which is the
+case with $\eta=1$ and $\gamma\le0.5$, the saving rate rises on impact. The ratchet consumer lets consumption fall at the
+rate $\nu$ until capital and consumption reach the saddle path of the log Ramsey model; the saving rate has the fall of the
+growth-rate model and peaks at that date. The fall of the saving rate followed by a rise above its steady-state value is
+therefore not specific to the growth-rate model. Only in the growth-rate model and in the ratchet does consumption not change on impact, so that saving falls one
+for one with output.
+
+\begin{table}[tbp]\centering\small
+\caption{A loss of $20$ per cent of capital with neoclassical technology: growth utility, internal habit and ratchet. Habit:
+instantaneous utility $(c/h^\gamma)^{1-\eta}/(1-\eta)$, $\dot h=\rho(c-h)$. In the second and third blocks $\rho$ is set so that
+the instantaneous utility of the growth rate of the habit stock, $\ln(1+g/\rho)+(1-\gamma)g/\beta$, has the tolerance $\Lambda=0.2$ and
+$\Lambda=17$ at the steady state. Fourth block: the parameter values of \citet{Carroll:Overland:Weil:2000}. Ratchet:
+consumption may not fall faster than at the rate $\nu$; $\nu$ is set so that the saving rate peaks in the year of the two growth-utility rows, and at
+$2$ per cent.}\label{tab:habit-ge}
+\inputtblr{colspec={lcccccc}}{\toprule
+& half-life & $\Delta c_0$, \% & \SetCell[c=2]{c} saving on impact & & \SetCell[c=2]{c} peak saving & \\
+\cmidrule{4-5}\cmidrule{6-7}
+& & & \% & below $20.8$ & \% & year \\
+\midrule}{tables/tbl_habit_ge.tex}{\bottomrule}
+\begin{minipage}{0.95\textwidth}\footnotesize\medskip
+Notes: technology and discount rate as in Table~\ref{tab:speed}; gross saving rate $1-c/f(k)$, $20.8$ per cent at the steady
+state. Half-life in years, from the slower stable root. $\Delta c_0$: change of consumption on impact. The
+habit paths are computed from the conditions of the maximum principle in two sets of variables, which agree to ten digits,
+and four of them also by maximising the discretised objective directly
+. In every row $\rho\ge\delta=5\%$ and $\gamma<1+\beta/\rho$, so by
+Proposition~\ref{prop:concave}(iii) each computed path is the unique optimum. A plan of the ratchet consumer exists only
+if $\nu$ is at least $0.21$ per cent a year.
+\end{minipage}
+\end{table}
+
+\paragraph{Summary.} Against the logarithmic internal habit with the linear technology, the growth-rate model has one
+property that no value of $\gamma\le1$ and no finite $\rho$ reproduces: consumption does not respond on impact to a shock to wealth. The same holds for the instantaneous utility $(c/h^\gamma)^{1-\eta}/(1-\eta)$ with the linear technology under the conditions of
+Proposition~\ref{prop:exist-l}. With the neoclassical technology the same difference is found in every habit computed,
+and is not proved. The path of the saving rate does not separate the models: it falls and returns from below with the linear
+technology in all three, and, with the neoclassical technology, it falls and then rises above its steady-state value in
+the growth-rate model, in the ratchet, and in the habit model when consumption falls by less than output on impact. Against the ratchet,
+which shares that property, the growth-rate model has a smooth response, no kink at the date at which the constraint
+stops binding, and a finite cost of fast decline in the place of a prohibition.

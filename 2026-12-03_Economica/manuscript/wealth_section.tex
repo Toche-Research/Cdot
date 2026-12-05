@@ -1,0 +1,80 @@
+\subsection{The dynamics of wealth effects}\label{sec:wealth}
+The three models differ in the path of consumption after a change in wealth, and there is evidence on that path. The calibration is that of Section~\ref{sec:model}: linear technology, $r=5\%$ and $\beta=3\%$. Each consumer is on the
+balanced path when wealth rises or falls by $10$ per cent.
+
+\paragraph{The speed of adjustment.} After a shock, the growth rate of consumption in the linearised growth-rate model
+returns to its long-run value at the rate $|\varepsilon|$, so that the quarterly persistence of the growth of
+consumption is $e^{-|\varepsilon|/4}$. \citet[Table~4]{Carroll:Otsuka:Slacalek:2011} estimate this persistence between
+$0.45$ and $0.76$, depending on the instruments. \citet[p.~40]{Carroll:Crawley:Slacalek:Tokuoka:White:2020} report an average of $0.6$ in studies of aggregate data, from the meta-analysis of \citet{Havranek:Rusnak:Sokolova:2017},
+and, on their own interpretation of the literature, ``perhaps $0.75$'' in papers where the data are better measured. The tolerance is the calibrated value $\Lambda=54.1$ of Section~\ref{sec:model}, which gives a persistence of $0.73$. Each habit model is given the same stable eigenvalue, as in Table~\ref{tab:compare}, which requires
+$\rho=54.1$ when $\gamma=1$, $\rho=2.47$ when $\gamma=0.75$ and $\rho=1.75$ when $\gamma=0.5$. The table also reports the habit with relative risk aversion above one, with the utility function $(c/h^\gamma)^{1-\eta}/(1-\eta)$, at the three pairs $(\gamma,\eta)$ of Carroll, Overland and Weil used in Table~\ref{tab:habit-ge}; the same eigenvalue then requires $\rho=1.60$, $2.29$ and $4.34$. With these pairs the balanced growth rate is $0.67$ per cent, the ratio of consumption to wealth on the balanced path is $4.33$ per cent, and by Proposition~\ref{prop:exist-l} the computed path is the unique optimum. The ratchet's rate
+$\nu=7.57\%$ is set so that, after a loss of $10$ per cent, the gap $c/k-\beta$ halves after $\ln2/|\varepsilon|$
+years, the half-life of the linearised growth-rate model.
+
+\paragraph{The response of consumption.} Table~\ref{tab:wealth} reports the response of log consumption, relative to the
+path that the consumer would have followed without the shock, as a fraction of the response of a log consumer, whose
+consumption moves at once to $\beta k$. Under growth utility, consumption does not change on impact and then responds
+gradually: on average over the first quarter it has moved by $15$ per cent of the log response, after one year by about
+three quarters, and after two years by $94$ per cent. The response to a gain differs from the response to a loss by at
+most $0.01$. The fraction ends slightly above one, at $1+\beta/|\varepsilon|=1.02$, because a consumer who adjusts slowly
+saves more after a gain and less after a loss than the log consumer, so that the consumer's wealth moves by more. Under habit
+formation, the share of the response on impact falls as the weight of the habit rises: it is $0.72$ when $\gamma=0.5$,
+$0.52$ when $\gamma=0.75$ and $0.02$ when $\gamma=1$. With relative risk aversion above one, at the pairs of Carroll, Overland and Weil, the share on impact is $0.79$ when $\gamma=0.25$, $0.56$ when $\gamma=0.5$ and $0.30$ when $\gamma=0.75$, and the average over the first quarter is $0.82$, $0.62$ and $0.40$, against $0.15$ under growth utility. Under each habit in the table, the response to a gain differs from the response to a loss by at most $0.01$. A habit with $\gamma=1$ adjusts at the speed of the data only if
+$\rho=54.1$, a mean lag of the habit stock of about a week. By Proposition~\ref{prop:puregrowth}(ii), its habit stock
+then solves the growth-rate problem with the utility function $\ln(1+g/\rho)$, whose tolerance at the balanced growth
+rate equals $\Lambda$, and its response is within $0.025$ of that of the growth-rate model. The ratchet is asymmetric:
+after a gain, consumption jumps at once to the log path, since an upward jump is free; after a loss of $10$ per cent, it
+falls gradually, and after a loss of $1$ per cent it reaches the log path within the first quarter.
+
+\begin{table}[tbp]\centering\small
+\caption{The response of consumption to a change in wealth of $10$ per cent, linear technology, $r=5\%$, $\beta=3\%$.
+The growth-rate model has the tolerance $\Lambda=54.1$, which gives a quarterly persistence of consumption growth of
+$0.73$; each habit model has the same stable eigenvalue; the ratchet's rate is $\nu=7.57\%$. Habit rows without $\eta$: utility $\ln c-\gamma\ln h$. Habit rows with $\eta$: utility $(c/h^\gamma)^{1-\eta}/(1-\eta)$, at the three pairs $(\gamma,\eta)$ of \citet{Carroll:Overland:Weil:2000}. Entries: the change in log
+consumption, relative to the path without the shock, as a fraction of the change for a log consumer, whose
+consumption moves at once to $\beta k$.}\label{tab:wealth}
+\inputtblr{colspec={lcccccc}}{\toprule
+& on impact & first quarter, & \SetCell[c=4]{c} end of quarter & & & \\
+\cmidrule{4-7}
+& & average & 1 & 2 & 4 & 8\\
+\midrule}{tables/tbl_wealth.tex}{\bottomrule}
+\begin{minipage}{0.95\textwidth}\footnotesize\medskip
+Notes: the shock occurs at the start of the first quarter. Entries above one: a consumer who adjusts slowly
+accumulates more wealth than the log consumer after a gain, and less after a loss, and her long-run consumption is
+a fixed fraction of the consumer's wealth: $\beta$ in the rows without $\eta$, and $4.33$ per cent in the rows with $\eta$, in which the balanced growth rate is $0.67$ per cent. In every row the entries are fractions of the same change, $\ln(1\pm0.1)$. The code is in the replication package.
+\end{minipage}
+\end{table}
+
+\paragraph{The evidence.} \citet{Chodorow-Reich:Nenov:Simsek:2021} use differences in stock market wealth across
+counties of the United States and measure employment and payroll, in all industries and in industries that produce for
+local consumption (retail trade, and accommodation and food services). In all industries, ``Both series start
+increasing in period 1'' (p.~1629), the quarter after the quarter of the stock return; in the industries that produce for
+local consumption, payroll already rises a little in the quarter of the return (their Figure~2, p.~1628). They describe
+``sluggish adjustment, with the effect on labor markets starting after 1 to 2 quarters and stabilizing between quarters
+4 and 8'' (p.~1653), and they attribute the sluggishness of the first quarters to ``adjustment costs, consumer habit, or
+delayed recognition of the stock wealth changes'' (p.~1646). Seven quarters after the return, the response of payroll in
+the industries that produce for local consumption is similar after a negative return and after a positive return
+(p.~1635), although the response to a negative return is imprecisely estimated. They infer that, in partial equilibrium, an increase of one dollar in stock market wealth raises annual consumption by about $3.2$ cents two years after the shock (p.~1616); the
+long-run marginal propensity to consume out of wealth in the growth-rate model is $\beta$, $3$ cents for this calibration; under the habits with $\eta$ in Table~\ref{tab:wealth} it is $4.33$ cents.
+
+\citet{Carroll:Otsuka:Slacalek:2011} estimate the response of consumption itself. In their reduced form, which they take from a model of inattentive consumers, each of whom updates his information
+with probability $1-\chi$ each quarter (their Section~1.2), and which, they note, some models of habit formation also
+yield, a change in wealth raises
+consumption in its own quarter, and the response in each later quarter is $\chi$ times the response in the quarter before, so that after $j$ quarters, counting its own, the cumulative response is a fraction $1-\chi^j$ of the eventual marginal propensity; the linearised growth-rate
+model has the same form, with $\chi=e^{-|\varepsilon|/4}$. Because wealth is measured at the end of the quarter, they
+estimate the response in the following quarter, $1.7$ cents per dollar of total wealth (their Table~3), and eventual
+propensities of about $9$ cents per dollar of housing wealth and about $6$ cents per dollar of financial wealth
+(p.~57).
+
+\paragraph{What the evidence separates.} Quarterly data measure the average response over the first quarter, not the
+response on impact. In the data the return accrues over the quarter, which roughly halves each model's average response in the first
+quarter. A large response in the first quarter is hard to reconcile with the evidence, unless employment and payroll lag spending. In Table~\ref{tab:wealth}, the average response over the first quarter is $0.76$ under the logarithmic habit with $\gamma=0.5$, $0.59$ with $\gamma=0.75$, and $0.40$ to $0.82$ under the habits with $\eta$ above one, against $0.15$ under growth utility. So is the immediate
+response of the ratchet to gains, since most quarters in the sample of \citet{Chodorow-Reich:Nenov:Simsek:2021} have
+positive returns. The evidence is consistent with the growth-rate model, with a habit whose weight is close to one, and
+equally with consumers who are slow to recognise the change in their wealth. The evidence of
+\citet{Chodorow-Reich:Nenov:Simsek:2021} concerns employment and payroll rather than consumption. And
+\citet[p.~40]{Carroll:Crawley:Slacalek:Tokuoka:White:2020} report, again from \citet{Havranek:Rusnak:Sokolova:2017},
+that studies of household data find little persistence in consumption growth: ``The modal estimate of the micro
+literature is $\chi$ of 0; the mean estimate is about 0.1.'' Their model explains the sluggishness of aggregate
+consumption by imperfect attention to aggregate shocks, with standard preferences. Preferences over the growth rate of
+consumption imply persistence in household data as well. The evidence reported in this section does not address the choice between
+preferences and inattention.

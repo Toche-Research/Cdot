@@ -1,0 +1,68 @@
+% Standalone cover page for ``Habit Formation as a Preference for Growth''.
+% This document carries the declarations (data and code availability, funding, competing interest, generative AI).
+% It is sent to the editor as its own PDF so that referees never see it; nothing here may be copied back
+% into cdot.tex or cdot_main.tex.
+% Compile with: lualatex cover_page_cdot.tex
+\documentclass[11pt]{article}
+% Fonts, as in dynamicplans.sty: a Unicode engine is told to use Latin Modern explicitly. Without
+% this the document would ask for T1 or OT1 and take whatever the machine has, which on a machine
+% without the Type 1 EC fonts means Metafont bitmaps: a Type 3 font carries no ToUnicode map, so
+% the page cannot be searched or copied, and prints coarsely. The document is compiled with
+% lualatex.
+\usepackage{iftex}
+\iftutex
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+\else
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\emergencystretch=2em
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Habit Formation as a Preference for Growth}\\[1.2em]
+{\large Patrick Toche}\\[0.4em]
+Department of Economics, California State University, Fullerton\\[0.2em]
+\href{mailto:contact@patricktoche.com}{contact@patricktoche.com}
+\end{center}
+
+\vspace{2em}
+
+\begin{center}
+\textbf{Declarations}
+\end{center}
+
+\vspace{0.5em}
+
+\section*{Data and code availability}
+All the data used in the paper is in the replication package. The paper analyses no dataset of its own: the
+estimates and parameter values that it quotes from published work are listed, each with its source and the table,
+figure or page where it is found, in the file \texttt{code/data/published\_estimates.csv}. Every figure, table and
+number computed in the paper is produced by the author's Python code, which is provided in the same package together
+with the tests that check the analytical results numerically. The package is available at
+\url{https://github.com/Toche-Research/Cdot}.
+
+\section*{Funding}
+This research received no funding.
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the author used Claude Code (Anthropic) to check the simulations and the
+computer code, to source numbers from simulation output into the text by automated scripts, and to check
+spelling, grammar and repetition. The ideas are the author's and predate the use of these tools: the model dates
+from 2004 and was developed in correspondence with the late James Mirrlees from that year onwards. After using
+this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of
+the published article.
+
+\end{document}
