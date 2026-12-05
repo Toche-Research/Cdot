@@ -1,23 +1,19 @@
-# Submitted to the Economic Journal, 31 October 2026
+# Prepared for Economica
 
-A record of what was sent. Nothing in this folder is edited after the day of the submission; a later submission of the same paper gets its own `_submission_N/` folder beside this one.
+A record of what was prepared for this journal. When the paper is uploaded, this file records the date, and from then on nothing in this folder is edited; a later submission of the same paper gets its own `_submission_N/` folder beside this one.
 
 ## Submission
 
-- Title as submitted: "Optimal Consumption Growth"
-- Journal: Economic Journal
-- Editor: Franck Portier
-- Date of submission: 31 October 2026
-- Manuscript number: MS 20261633
-- Status: Rejected at the desk, 15 November 2026.
+- Title as submitted: "Habit Formation as a Preference for Growth"
+- Journal: Economica
+- Date of submission: not yet submitted
+- Status: Files prepared; no record here of the upload.
+- Code: https://github.com/Toche-Research/Cdot
 
 ## What is here
 
 | | |
 |---|---|
-| `2026-10-31_EJ/` | the files for the journal: `sent/` (the files uploaded), `manuscript/` (the LaTeX sources), `code/` (the code as it stood on the day), with its own `README.md` and `MANIFEST.md` |
-| `MS-20261633-decision(Decision_Letter).pdf` | the decision letter |
-| `cdot_anon/` | the anonymous manuscript as sent: sources and PDF |
-| `cdot_full/` | the named manuscript: sources and PDF |
-| `submission-economic-journal-details.txt` | the details entered in the journal's submission form |
-| `submission-economic-journal-receipt.pdf` | the journal's receipt |
+| `2026-12-03_Economica/` | the files for the journal: `sent/` (the files uploaded), `manuscript/` (the LaTeX sources), with its own `README.md` and `MANIFEST.md` |
+| `2026-12-03_REPLICATION/` | the replication package, with its own `README.md`; this folder is what goes to https://github.com/Toche-Research/Cdot |
+| `submission-economica-details.txt` | the details entered in the journal's submission form |

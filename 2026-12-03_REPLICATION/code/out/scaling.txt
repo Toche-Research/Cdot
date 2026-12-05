@@ -1,0 +1,69 @@
+=== (1) Scaling reduction: symbolic ===
+dx/dtau - x Y              = 0
+dY/dtau - [xY + k(x-1)]    = 0
+Y Y' - Y - k(1 - 1/x)      = 0
+dg/dz - (Y' - 1)           = 0
+HARA: Lam/beta             = -sigma*(-Y*beta + a + beta*x - r)/beta   [= sigma (Y - x + (r - a)/beta)]
+eps/beta with Lam = k beta = 1/2 - sqrt(4*kappa + 1)/2
+
+=== (1) Scaling reduction: numerical, pe.py ===
+CARA, Lam/beta = 0.5:  z0/beta = 1.5 and 0.5
+   r=0.05 beta=0.03 Lam=0.015: (g0-r)/beta = -1.637999627, -0.226461591;  beta*halflife = 1.893713314
+   r=0.08 beta=0.02 Lam=0.010: (g0-r)/beta = -1.637999627, -0.226461591;  beta*halflife = 1.893713314
+   r=0.03 beta=0.01 Lam=0.005: (g0-r)/beta = -1.637999627, -0.226461591;  beta*halflife = 1.893713314
+   r=0.12 beta=0.05 Lam=0.025: (g0-r)/beta = -1.637999627, -0.226461591;  beta*halflife = 1.893713314
+CARA, Lam/beta = 2.0:  z0/beta = 1.5 and 0.5
+   r=0.05 beta=0.03 Lam=0.060: (g0-r)/beta = -1.903014460, 0.183865803;  beta*halflife = 0.693147181
+   r=0.08 beta=0.02 Lam=0.040: (g0-r)/beta = -1.903014460, 0.183865803;  beta*halflife = 0.693147181
+   r=0.03 beta=0.01 Lam=0.020: (g0-r)/beta = -1.903014460, 0.183865803;  beta*halflife = 0.693147181
+   r=0.12 beta=0.05 Lam=0.100: (g0-r)/beta = -1.903014460, 0.183865803;  beta*halflife = 0.693147181
+CARA, Lam/beta = 0.5, z0/beta = 1.5: x(tau) at tau = 0.5, 1, 2, 4
+   r=0.05 beta=0.03: x = 1.4072313 1.3327599 1.2240119 1.1039168  (g-g*)/beta = -0.5250248 -0.4328625 -0.2955714 -0.1395435
+   r=0.08 beta=0.02: x = 1.4072313 1.3327599 1.2240119 1.1039168  (g-g*)/beta = -0.5250248 -0.4328625 -0.2955714 -0.1395435
+   r=0.12 beta=0.05: x = 1.4072313 1.3327599 1.2240119 1.1039168  (g-g*)/beta = -0.5250248 -0.4328625 -0.2955714 -0.1395435
+HARA, sigma = 0.5, (r-a)/beta = 2.3333:  z0/beta = 1.5 and 0.5
+   r=0.05 beta=0.03 a=-0.02000: (g0-r)/beta = -1.614303413, -0.054008757;  beta*halflife = 1.515317236
+   r=0.02 beta=0.01 a=-0.00333: (g0-r)/beta = -1.614303413, -0.054008757;  beta*halflife = 1.515317236
+   r=0.10 beta=0.05 a=-0.01667: (g0-r)/beta = -1.614303413, -0.054008757;  beta*halflife = 1.515317236
+HARA, sigma = 2.0, (r-a)/beta = 3.0000:  z0/beta = 1.5 and 0.5
+   r=0.05 beta=0.03 a=-0.04000: (g0-r)/beta = -1.970851469, 0.881385869;  beta*halflife = 0.443883278
+   r=0.02 beta=0.01 a=-0.01000: (g0-r)/beta = -1.970851469, 0.881385869;  beta*halflife = 0.443883278
+   r=0.10 beta=0.05 a=-0.05000: (g0-r)/beta = -1.970851469, 0.881385869;  beta*halflife = 0.443883278
+beta x half-life against Lam*/beta (formula):  0.1: 7.566, 0.5: 1.894, 0.6666666666666666: 1.515, 1: 1.122, 10: 0.257, 100: 0.073
+Calibration beta = 3%: Lam = 0.02 -> half-life 50.51 years; Lam = 1 -> 4.36 years
+
+=== (2) Closed form, HARA with a = r - sigma beta: symbolic ===
+wdot - w z (sigma-1-w)     = 0
+dz/dw                      = -(-beta*sigma + w*z + z)/(w*(-sigma + w + 1))   (linear in z)
+d2(dz/dw)/dz2              = 0
+residual of dz/dw on z = beta(1+v)F(v)  = 0
+h = w z = (sigma-1) beta F ?  True
+vdot + (sigma-1) z v       = 0
+v d/dv + m applied to the integrand equals d/dt[t^m/(1+vt)] : True  => v F' + m F = m [t^m/(1+vt)]_0^1 = m/(1+v)
+Lam* = sigma(sigma-1)beta  : True ;  eps (sigma = 1 + s) = -beta*(sigma - 1) ;  slope Lam*/eps = -sigma
+sigma = 2: residual of dz/dw for z = 2beta(1-w+w ln w)/(1-w)^2 = 0
+sigma = 2: F(v) = 2(v - ln(1+v))/v^2 matches the integral: True
+
+=== (2) Closed form against pe.py (mpmath) ===
+   r=0.05 beta=0.03 sigma=2.0: a=-0.010, z in [0.0001,0.0600], max|dg|=8.7e-14; eps=-0.030000 vs -(sigma-1)beta=-0.030000; slope=-2.000000; g0(z0=5.0%): closed -0.0053168980, bisection -0.0053168980
+   r=0.05 beta=0.03 sigma=2.5: a=-0.025, z in [0.0002,0.0749], max|dg|=1.3e-13; eps=-0.045000 vs -(sigma-1)beta=-0.045000; slope=-2.500000; g0(z0=5.0%): closed -0.0125701339, bisection -0.0125701339
+   r=0.05 beta=0.03 sigma=3.0: a=-0.040, z in [0.0004,0.0897], max|dg|=1.3e-13; eps=-0.060000 vs -(sigma-1)beta=-0.060000; slope=-3.000000; g0(z0=5.0%): closed -0.0196347780, bisection -0.0196347780
+   r=0.05 beta=0.03 sigma=6.0: a=-0.130, z in [0.0032,0.1674], max|dg|=4.5e-13; eps=-0.150000 vs -(sigma-1)beta=-0.150000; slope=-6.000000; g0(z0=5.0%): closed -0.0613023192, bisection -0.0613023192
+   r=0.04 beta=0.01 sigma=2.0: a=+0.020, z in [0.0001,0.0200], max|dg|=2.2e-13; eps=-0.010000 vs -(sigma-1)beta=-0.010000; slope=-2.000000; g0(z0=1.5%): closed 0.0229321725, bisection 0.0229321725
+   r=0.04 beta=0.01 sigma=2.5: a=+0.015, z in [0.0001,0.0249], max|dg|=1.9e-13; eps=-0.015000 vs -(sigma-1)beta=-0.015000; slope=-2.500000; g0(z0=1.5%): closed 0.0210041220, bisection 0.0210041220
+   r=0.04 beta=0.01 sigma=3.0: a=+0.010, z in [0.0001,0.0298], max|dg|=1.4e-13; eps=-0.020000 vs -(sigma-1)beta=-0.020000; slope=-3.000000; g0(z0=1.5%): closed 0.0191041276, bisection 0.0191041276
+   r=0.04 beta=0.01 sigma=6.0: a=-0.020, z in [0.0001,0.0548], max|dg|=8.7e-14; eps=-0.050000 vs -(sigma-1)beta=-0.050000; slope=-6.000000; g0(z0=5.0%): closed -0.0199768984, bisection -0.0199768984
+F on -1 < v < 0 (sigma = 2.5), integral vs 2F1 continuation:
+   v=-0.999: 10.2661725036194  10.2661725036194
+   v=-0.9: 3.20010719110969  3.20010719110969
+   v=-0.5: 1.5031115685896  1.5031115685896
+   v=0.5: 0.769421592097314  0.769421592097314
+   v=5.0: 0.277463609238032  0.277463609238032
+sigma = 2 formula vs general integral at w = 0.3, 1.7 (beta = 3%): ['0.041486713310 / 0.041486713310', '0.024743023690 / 0.024743023690']
+
+=== (3) Straight stable manifold ===
+Lam on the line g = A + b z = b*z*(b + 1)  = (1+b)(g - A): True
+zdot on the line = z*(b + 1)*(-beta + z)  -> stable iff 1 + b < 0, then Lam = sigma (A - g), sigma = -(1+b): u'(g) ~ (A - g)^(1/sigma) vanishes at A
+   bliss sigma=0.5: max |G - (A - (1+sigma) z)| = 7.8e-17
+   bliss sigma=1.0: max |G - (A - (1+sigma) z)| = 1.5e-16
+   bliss sigma=2.0: max |G - (A - (1+sigma) z)| = 1.4e-16
