@@ -20,7 +20,7 @@ The scripts do not read this file. Some of the published numbers are, however, i
 are typed in the scripts that use them:
 
 - **The persistence of consumption growth.** The paper's calibration is a quarterly persistence of consumption
-  growth of 0.73, chosen by the author inside the range of 0.45 to 0.76 estimated by Carroll, Otsuka and Slacalek
+  growth of 0.73, chosen inside the range of 0.45 to 0.76 estimated by Carroll, Otsuka and Slacalek
   (2011, Table 4). The value 0.73 is not itself a published estimate and is not in the file. It enters as
   `E_CAL = -4 * np.log(0.73)` in `scripts/make_tables.py` and `scripts/stochastic.py`, as `LAM_CAL = lam_for_chi(0.73)`
   in `scripts/calibration_lambda.py`, and in the list `cases` of `scripts/wealth_dynamics.py`. The two ends of the

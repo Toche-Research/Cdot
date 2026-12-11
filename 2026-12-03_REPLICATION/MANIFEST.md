@@ -32,9 +32,9 @@ Commit hash: not yet recorded.
 | `code/cdot/mixed.py` | 3441 |  | `fd9be9742b36e36b9196e74478276176c35c8cb83aeed89b4e213a62fe1b8309` |
 | `code/cdot/pe.py` | 4886 |  | `b8ebc8e6f23ed9585d8b16d3cd323d15c6688a7847b076f6123828782a28a58d` |
 | `code/cdot/stochastic.py` | 12762 |  | `67acf1798b342a1eb0e6dd6e0c728aaee8fdfa234c8b7ea311fde59aa38633f7` |
-| `code/cdot/style.py` | 10388 |  | `1f1c251806dc9c034f9de2a30ac845201beb4c9ee89c3a37921ffae315f733ae` |
+| `code/cdot/style.py` | 10297 |  | `5b1aa7d938190878564fa325be000fe8edae85fbd684874ff53c814f33112b2b` |
 | `code/cdot/utility.py` | 2076 |  | `fbc24b3a61babe1133011775646225d64a815abaa5f8abd0591f6adecfe892d8` |
-| `code/data/README.md` | 3414 |  | `112dba7f20b6bc4ea3dd86784cbc409b69b6c75ba4ace7ec59042059b2a8470d` |
+| `code/data/README.md` | 3400 |  | `33d1fc3f3b85447bbfad0ffa2c0a16de8da79a73934375df5e17c9acd8356dee` |
 | `code/data/published_estimates.csv` | 8601 |  | `4d51e7401b21077da13c94a7df463ef5ed3eaedb9ded7c30179e88b06e4be835` |
 | `code/out/README.md` | 777 |  | `4432e13205e9293e95d5c26e621f59f7b2463b0b5180ba25e9febd2aa19fe841` |
 | `code/out/calibration.txt` | 1853 |  | `1473bbfb65ec1d3bade36a20198d04b928a678a6f5e4746ee0ff06990c97fba6` |
